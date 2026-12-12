@@ -28,14 +28,17 @@ astro.config.mjs          # trocar `site` pelo domínio final
 
 ## Publicar (deploy)
 
-### Vercel ou Netlify (recomendado — grátis e simples)
-1. Suba este repositório no GitHub.
-2. Em [vercel.com](https://vercel.com) ou [netlify.com](https://netlify.com),
-   clique em **Add New → Project/Import** e selecione o repositório
-   `gabriel-araujo-site`.
-3. Framework detectado: **Astro**. Build: `npm run build` · Saída: `dist`.
-4. Deploy. Depois, conecte o domínio próprio em **Settings → Domains** e
-   atualize o campo `site` em `astro.config.mjs`.
+### Vercel (deploy automático a cada push na `main`)
+Repositório: `letyaraujorodrigues1996-gif/gabriel-araujo-sitef`.
+O `vercel.json` já define framework Astro, build `npm run build` e saída `dist`.
+
+1. Conecte a Vercel ao Muse pelo link de conexão enviado no chat
+   (ou entre em [vercel.com](https://vercel.com) com a conta GitHub).
+2. **Add New → Project** e importe `gabriel-araujo-sitef`.
+3. Confirme Astro / `npm run build` / `dist` e clique em **Deploy**.
+4. A partir daí, todo push na branch `main` publica automaticamente.
+   Domínio próprio é opcional, depois, em **Settings → Domains**; ao
+   conectar, atualize o campo `site` em `astro.config.mjs`.
 
 ### GitHub Pages
 1. No repositório: **Settings → Pages → Source: GitHub Actions**.
