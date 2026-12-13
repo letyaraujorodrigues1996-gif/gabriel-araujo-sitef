@@ -94,8 +94,8 @@ const faq = [
   <div class="header-inner mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
     <a href="#inicio" class="font-extrabold tracking-tight">Gabriel Araujo <span class="text-lima">· Vitalité</span></a>
     <nav class="hidden gap-7 text-sm font-medium md:flex" aria-label="Navegação">
-      <a href="#fisioterapia" class="nav-link">Fisioterapia</a><a href="#triagem" class="nav-link">Triagem</a>
-      <a href="#sobre" class="nav-link">Sobre</a><a href="#pilates" class="nav-link">Pilates</a><a href="#contato" class="nav-link">Contato</a>
+      <a href="#fisioterapia" class="nav-link">Fisioterapia</a><a href="#processo" class="nav-link">Como funciona</a>
+      <a href="#pilates" class="nav-link">Pilates</a><a href="#sobre" class="nav-link">Sobre</a><a href="#contato" class="nav-link">Contato</a>
     </nav>
     <a href={calendly} target="_blank" rel="noopener" class="btn rounded-full bg-verde px-4 py-2 text-sm font-bold text-white">Agendar avaliação</a>
   </div>
@@ -165,7 +165,6 @@ const faq = [
 <section id="fisioterapia" data-cap="02 · Seu caso" class="surface-clara flow-section relative overflow-hidden">
   <span class="halo-flow halo-flow-light halo-flow-left" aria-hidden="true"></span>
   <span class="cap-num" aria-hidden="true">02</span>
-  <p class="big-word" data-bigword aria-hidden="true">MOVIMENTO</p>
   <span class="flow-orb flow-orb-teal" aria-hidden="true"></span>
   <div class="relative mx-auto max-w-6xl px-5 py-20 md:py-28">
     <div class="max-w-3xl">
@@ -201,76 +200,14 @@ const faq = [
   </div>
 </section>
 
-<section id="triagem" data-cap="03 · A triagem" class="triagem-bg relative overflow-hidden text-white">
-  <span class="halo-flow halo-flow-right" aria-hidden="true"></span>
-  <span class="cap-num cap-num-dark" aria-hidden="true">03</span>
-  <span class="triagem-orb triagem-orb-a" aria-hidden="true"></span>
-  <span class="triagem-orb triagem-orb-b" aria-hidden="true"></span>
-  <p class="big-word big-word-dark" data-bigword aria-hidden="true">CAMINHO</p>
-  <div class="relative mx-auto max-w-6xl px-5 py-20 md:py-28">
-    <p class="reveal eyebrow text-lima">Não é disputa. É triagem.</p>
-    <h2 class="reveal mt-3 max-w-3xl text-4xl font-black leading-[1.02] tracking-tight md:text-6xl">Você entra pela avaliação.<br/><span class="grad-text">Sai no caminho certo.</span></h2>
-    <p class="reveal mt-5 max-w-2xl text-lg leading-relaxed text-white/75">Quem chega com dor específica precisa de tratamento direcionado. Quem já pode treinar, ganha constância. E há quem precise dos dois, na ordem certa.</p>
-
-    <div class="triagem-porta reveal mx-auto mt-12 max-w-xl text-center">
-      <span class="icone-chip icone-chip-dark mx-auto" set:html={icone('search')}></span>
-      <h3 class="mt-4 text-2xl font-extrabold">Avaliação · 50 min a 1h</h3>
-      <p class="mt-2 text-white/70">História, movimento, força e dor. Você entende o que tem — e para onde vai.</p>
-    </div>
-    <div class="triagem-linhas" aria-hidden="true"><span></span><span></span><span></span></div>
-
-    <div data-stagger class="caminhos grid gap-5 lg:grid-cols-3">
-      <article data-tilt class="caminho-card caminho-fisio rounded-[2rem] p-8">
-        <span class="icone-chip icone-chip-dark" set:html={icone('activity')}></span><p class="eyebrow mt-5 text-teal-bright">Caminho 01 · Só tratar</p>
-        <h3 class="mt-3 text-3xl font-black tracking-tight">Só fisioterapia</h3>
-        <p class="mt-3 leading-relaxed text-white/75">Para dor, lesão ou limitação específica: reabilitação direcionada, com evidência e progressão segura.</p>
-        <ul class="mt-6 space-y-2.5 font-medium text-white/90">
-          <li class="flex gap-3"><span class="font-black">✓</span><span>Ataca a causa do que limita você</span></li>
-          <li class="flex gap-3"><span class="font-black">✓</span><span>Plano individual, sem protocolo genérico</span></li>
-          <li class="flex gap-3"><span class="font-black">✓</span><span>Retorno ao movimento com critério</span></li>
-        </ul>
-        <a href={calendly} target="_blank" rel="noopener" class="btn btn-arrow mt-8 inline-block rounded-full bg-verde px-6 py-3.5 font-extrabold">Começar pela avaliação →</a>
-      </article>
-
-
-      <article data-tilt class="caminho-card caminho-pilates rounded-[2rem] p-8">
-        <span class="icone-chip icone-chip-dark" set:html={icone('dumbbell')}></span><p class="eyebrow mt-5 text-lima">Caminho 02 · Só manter</p>
-        <h3 class="mt-3 text-3xl font-black tracking-tight">Só Pilates</h3>
-        <p class="mt-3 leading-relaxed text-white/75">Para quem já pode treinar: força, mobilidade, postura e equilíbrio em turmas pequenas, com baixo impacto.</p>
-        <ul class="mt-6 space-y-2.5 font-medium text-white/90">
-          <li class="flex gap-3"><span class="font-black">✓</span><span>Constância que vira resultado</span></li>
-          <li class="flex gap-3"><span class="font-black">✓</span><span>Aparelhos completos, olhar de fisioterapeuta</span></li>
-          <li class="flex gap-3"><span class="font-black">✓</span><span>Benefícios antes do preço — veja abaixo</span></li>
-        </ul>
-        <a href="#pilates" class="btn btn-ghost mt-8 inline-block rounded-full border border-white/40 px-6 py-3.5 font-extrabold text-white">Ver benefícios do Pilates ↓</a>
-      </article>
-
-      <article data-tilt class="caminho-card caminho-combinado relative rounded-[2rem] p-8 text-navy-950">
-        <p class="combinado-badge">Quando precisa dos dois</p>
-        <span class="icone-chip bg-navy-950/10" set:html={icone('trending')}></span><p class="eyebrow mt-5 text-teal-vital">Caminho 03 · Tratar + manter</p>
-        <h3 class="mt-3 text-3xl font-black tracking-tight">Combinado: os dois</h3>
-        <p class="mt-3 leading-relaxed text-navy-800/80">Fisioterapia para resolver e Pilates terapêutico para não voltar à estaca zero. Um plano só, acompanhado de perto.</p>
-        <ul class="mt-6 space-y-2.5 font-medium">
-          <li class="flex gap-3"><span class="font-black">✓</span><span>Tratamento e força andando juntos</span></li>
-          <li class="flex gap-3"><span class="font-black">✓</span><span>Continuidade sem perder o que ganhou</span></li>
-          <li class="flex gap-3"><span class="font-black">✓</span><span>Evolução acompanhada pelo mesmo olhar</span></li>
-        </ul>
-        <a href={wa('Olá, Gabriel! Quero agendar uma avaliação e entender se meu caso é fisioterapia, Pilates ou os dois.')} target="_blank" rel="noopener" class="btn btn-arrow mt-8 inline-block rounded-full bg-navy-950 px-6 py-3.5 font-extrabold text-white">Entender meu caso →</a>
-      </article>
-
-    </div>
-    <p class="reveal mt-8 text-center text-sm text-white/55">A decisão não é do site nem do pacote: é da avaliação, com você. Sem promessa de cura.</p>
-  </div>
-</section>
-
-<section id="processo" data-cap="04 · O caminho" class="relative overflow-hidden bg-navy-950 text-white">
+<section id="processo" data-cap="03 · Como funciona" class="relative overflow-hidden bg-navy-950 text-white">
   <span class="halo-flow halo-flow-left" aria-hidden="true"></span>
-  <span class="cap-num cap-num-dark" aria-hidden="true">04</span>
+  <span class="cap-num cap-num-dark" aria-hidden="true">03</span>
   <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
     <div class="grid items-center gap-6 md:grid-cols-[1fr_auto]">
       <div>
-        <p class="reveal eyebrow text-lima">Como funciona</p>
-        <h2 class="reveal mt-3 max-w-3xl text-4xl font-black leading-[1.02] tracking-tight md:text-6xl">Como a triagem<br/>acontece.</h2>
+        <p class="reveal eyebrow text-lima">Capítulo 03</p>
+        <h2 class="reveal mt-3 max-w-3xl text-4xl font-black leading-[1.02] tracking-tight md:text-6xl">Como funciona.</h2>
       </div>
       <figure class="reveal justify-self-center md:justify-self-end">
         <div data-joint3d class="joint3d" aria-hidden="true">
@@ -293,25 +230,9 @@ const faq = [
   </div>
 </section>
 
-<section id="sobre" class="relative mx-auto grid max-w-6xl items-center gap-12 overflow-hidden px-5 py-20 md:grid-cols-2 md:py-28">
-  <span class="halo-flow halo-flow-light halo-flow-right" aria-hidden="true"></span>
-  <figure class="img-reveal reveal mx-auto w-full max-w-md overflow-hidden rounded-[2rem] shadow-2xl">
-    <img data-parallax="8" src="/images/avatar-jaleco-novo.svg" alt="Gabriel Araujo de jaleco branco, braços cruzados e sorrindo" width="800" height="1600" loading="lazy" decoding="async" class="aspect-[3/4] w-full object-cover" style="object-position:50% 18%"/>
-  </figure>
-  <div>
-    <p class="reveal eyebrow text-teal-vital">Quem vai te acompanhar</p>
-    <h2 class="reveal mt-3 text-4xl font-black tracking-tight md:text-6xl">Gabriel<br/>Araujo.</h2>
-    <p class="reveal mt-6 text-lg leading-relaxed text-navy-800/85">Fisioterapeuta em Viana-MA, com foco em ortopedia, neuro (incluindo pós-AVC), coluna e ombro. Meu trabalho é um só: <strong>explicar a dor com ciência</strong> e construir, com você, o caminho de volta ao movimento.</p>
-    <div class="reveal mt-5 flex flex-wrap gap-2.5"><span class="mini-chip">CREFITO 464695</span><span class="mini-chip">Vitalité · Viana-MA</span><span class="mini-chip">@dr.garaujo</span></div>
-    <ul data-stagger class="mt-8 space-y-3 text-[15px] leading-relaxed text-navy-800/85">
-      {formacao.map(f => <li class="flex gap-3"><span class="font-black text-verde">✓</span><span>{f}</span></li>)}
-    </ul>
-  </div>
-</section>
-
-<section id="pilates" data-cap="05 · Continuidade" class="surface-clara relative overflow-hidden">
+<section id="pilates" data-cap="04 · Continuidade" class="surface-clara relative overflow-hidden">
   <span class="halo-flow halo-flow-light halo-flow-left" aria-hidden="true"></span>
-  <span class="cap-num" aria-hidden="true">05</span>
+  <span class="cap-num" aria-hidden="true">04</span>
   <p class="big-word big-word-light" data-bigword aria-hidden="true">FORÇA</p>
   <div class="relative mx-auto max-w-6xl px-5 py-20 md:py-24">
     <div class="grid items-center gap-10 md:grid-cols-2">
@@ -359,6 +280,23 @@ const faq = [
       ))}
     </div>
     <p class="mt-6 text-center text-sm text-navy-800/60">Fisioterapia e avaliação: valores pelo WhatsApp, conforme o seu caso.</p>
+  </div>
+</section>
+
+<section id="sobre" data-cap="05 · Gabriel" class="relative mx-auto grid max-w-6xl items-center gap-12 overflow-hidden px-5 py-20 md:grid-cols-2 md:py-28">
+  <span class="halo-flow halo-flow-light halo-flow-right" aria-hidden="true"></span>
+  <span class="cap-num" aria-hidden="true">05</span>
+  <figure class="img-reveal reveal mx-auto w-full max-w-md overflow-hidden rounded-[2rem] shadow-2xl">
+    <img data-parallax="8" src="/images/avatar-jaleco-novo.svg" alt="Gabriel Araujo de jaleco branco, braços cruzados e sorrindo" width="800" height="1600" loading="lazy" decoding="async" class="aspect-[3/4] w-full object-cover" style="object-position:50% 18%"/>
+  </figure>
+  <div>
+    <p class="reveal eyebrow text-teal-vital">Quem vai te acompanhar</p>
+    <h2 class="reveal mt-3 text-4xl font-black tracking-tight md:text-6xl">Gabriel<br/>Araujo.</h2>
+    <p class="reveal mt-6 text-lg leading-relaxed text-navy-800/85">Fisioterapeuta em Viana-MA, com foco em ortopedia, neuro (incluindo pós-AVC), coluna e ombro. Meu trabalho é um só: <strong>explicar a dor com ciência</strong> e construir, com você, o caminho de volta ao movimento.</p>
+    <div class="reveal mt-5 flex flex-wrap gap-2.5"><span class="mini-chip">CREFITO 464695</span><span class="mini-chip">Vitalité · Viana-MA</span><span class="mini-chip">@dr.garaujo</span></div>
+    <ul data-stagger class="mt-8 space-y-3 text-[15px] leading-relaxed text-navy-800/85">
+      {formacao.map(f => <li class="flex gap-3"><span class="font-black text-verde">✓</span><span>{f}</span></li>)}
+    </ul>
   </div>
 </section>
 
