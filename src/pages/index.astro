@@ -77,7 +77,7 @@ const faq = [
 <meta property="og:type" content="website"/><meta property="og:locale" content="pt_BR"/>
 <meta property="og:site_name" content="Gabriel Araujo · Vitalité"/>
 <meta property="og:title" content="Gabriel Araujo | Fisioterapeuta em Viana-MA — Vitalité"/>
-<meta property="og:description" content="Você chegou com dor. Sai sabendo o caminho. Fisioterapia baseada em evidências: coluna, ombro, joelho e pós-AVC."/>
+<meta property="og:description" content="Menos dor, mais movimento. Fisioterapia baseada em evidências e Pilates terapêutico: coluna, ombro, joelho e pós-AVC."/>
 <meta property="og:url" content="https://gabriel-araujo-site.vercel.app/"/>
 <meta property="og:image" content="https://gabriel-araujo-site.vercel.app/images/gabriel-sentado-fundo-vermelho.svg"/>
 <meta name="twitter:card" content="summary_large_image"/>
@@ -101,45 +101,60 @@ const faq = [
   </div>
 </header>
 <main id="conteudo">
-<section id="inicio" class="hero-bg relative overflow-hidden text-white">
-  <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-14 pt-28 md:grid-cols-[1.15fr_.85fr] md:pb-20 md:pt-36">
-    <div>
-      <p class="hero-eyebrow"><span class="badge">● Avaliação individual · 50 min a 1h</span></p>
-      <p class="hero-eyebrow eyebrow mt-5 text-lima">Fisioterapia · Viana-MA · Vitalité</p>
-      <h1 class="hero-title mt-5 text-[3.4rem] font-black leading-[.95] tracking-tight md:text-[5.2rem]">Você chegou<br/>com dor.<br/><span class="grad-text">Sai sabendo<br/>o caminho.</span></h1>
-      <p class="hero-sub mt-7 max-w-md text-lg leading-relaxed text-white/80">Uma porta só: a avaliação. Nela, eu direciono você para fisioterapia, Pilates ou os dois — conforme o seu caso, não conforme um pacote pronto.</p>
-      <div class="hero-ctas mt-9 flex flex-wrap gap-3">
-        <a href={calendly} target="_blank" rel="noopener" class="btn btn-arrow rounded-full bg-verde px-7 py-4 font-extrabold text-white">Agendar avaliação →</a>
-        <a href={whatsappMsg} target="_blank" rel="noopener" class="btn btn-ghost rounded-full border border-white/40 px-7 py-4 font-bold">WhatsApp (98) 98827-3260</a>
+    <!-- HERO + assinatura 3D -->
+    <section id="inicio" class="hero-bg relative overflow-hidden text-white">
+      <canvas id="hero-3d" aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-1000"></canvas>
+      <div data-parallax="18" aria-hidden="true" class="hero-orb pointer-events-none absolute -right-24 top-16 h-80 w-80 rounded-full bg-teal-bright/25 blur-3xl"></div>
+      <div data-parallax="-14" aria-hidden="true" class="hero-orb pointer-events-none absolute -left-28 bottom-24 h-72 w-72 rounded-full bg-lima/15 blur-3xl"></div>
+      <div class="hero-site1-grid relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-32 md:grid-cols-2 md:pb-24">
+        <div class="hero-anim">
+          <p class="hero-eyebrow mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-lima ring-1 ring-white/15">
+            <span class="h-2 w-2 rounded-full bg-lima"></span> Ortopedia · Neuro · Coluna · Pilates
+          </p>
+          <h1 class="hero-title text-[2.75rem] font-extrabold leading-[1.02] tracking-tight md:text-6xl">Menos dor,<br /><span class="grad-text">mais movimento.</span></h1>
+          <p class="hero-sub mt-6 max-w-md text-lg leading-relaxed text-white/85">
+            Fisioterapia baseada em evidências e Pilates terapêutico na Vitalité, em Viana-MA.
+            Você entende a sua dor com ciência — e volta a se mover com confiança.
+          </p>
+          <div class="hero-ctas mt-9 flex flex-wrap gap-3">
+            <a href={calendly} target="_blank" rel="noopener" class="btn magnetic rounded-full bg-verde px-7 py-3.5 font-bold text-white shadow-lg shadow-verde/30 transition hover:brightness-110">Agendar avaliação</a>
+            <a href="#fisioterapia" class="btn btn-ghost magnetic rounded-full border border-white/40 px-7 py-3.5 font-semibold transition hover:bg-white/10">Veja se trato o seu caso ↓</a>
+          </div>
+          <p class="hero-cred mt-5 text-sm text-white/70">Avaliação de 50 min a 1h · traga seus exames, se tiver · <a class="underline decoration-teal-bright underline-offset-4" href={whatsappMsg} target="_blank" rel="noopener">tirar dúvida no WhatsApp</a></p>
+          <p class="hero-cred mt-3 text-sm text-white/70">Gabriel Araujo · CREFITO 464695 · <a class="underline decoration-teal-bright underline-offset-4" href={instagram} target="_blank" rel="noopener">@dr.garaujo</a></p>
+        </div>
+        <div class="hero-anim relative mx-auto w-full max-w-sm">
+          <div class="hero-photo relative overflow-hidden rounded-[2rem] shadow-2xl shadow-black/50 ring-1 ring-white/20">
+            <img src="/images/gabriel-sentado-fundo-vermelho.svg" alt="Gabriel Araujo, fisioterapeuta, sentado"
+              width="931" height="1400" loading="eager" fetchpriority="high" decoding="async"
+              class="aspect-[4/5] w-full scale-[1.16] object-cover will-change-transform" />
+          </div>
+        </div>
+      </div>
+      <div class="relative border-t border-white/10 bg-navy-950/40 backdrop-blur-sm">
+        <div class="hero-strip mx-auto grid max-w-6xl gap-3 px-5 py-5 text-center text-sm font-medium text-white/85 sm:grid-cols-3">
+          <p>✓ Método baseado em evidências</p>
+          <p>✓ Avaliação individual, plano para o seu corpo</p>
+          <p>✓ Seg a sex 6:30–20h · Sáb 8h–12h</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa autoral em movimento -->
+    <div aria-hidden="true" class="marquee overflow-hidden bg-lima py-3 text-navy-950">
+      <div class="marquee-track flex w-max gap-8 whitespace-nowrap text-sm font-extrabold uppercase tracking-widest">
+        {Array.from({ length: 2 }).map(() => (
+          <span class="flex gap-8">
+            <span>Força</span><span>✦</span><span>Mobilidade</span><span>✦</span><span>Postura</span><span>✦</span><span>Equilíbrio</span><span>✦</span><span>Menos dor</span><span>✦</span><span>Mais movimento</span><span>✦</span><span>Vitalité · Viana-MA</span><span>✦</span>
+          </span>
+        ))}
       </div>
     </div>
-    <div class="hero-photo-wrap mx-auto w-full max-w-sm">
-      <span class="hero-halo" aria-hidden="true"></span>
-      <figure class="hero-photo img-reveal w-full overflow-hidden rounded-[2rem] ring-1 ring-white/20">
-        <img data-parallax="14" src="/images/gabriel-sentado-fundo-vermelho.svg" alt="Gabriel Araujo, fisioterapeuta, sentado com fundo vermelho" width="931" height="1400" fetchpriority="high" class="aspect-[4/5] w-full object-cover"/>
-      </figure>
-    </div>
-  </div>
-  <div class="border-t border-white/10">
-    <div class="hero-strip mx-auto grid max-w-6xl gap-4 px-5 py-6 text-sm sm:grid-cols-2 lg:grid-cols-4">
-      <p><strong class="block text-base">Gabriel Araujo</strong><span class="text-white/65">CREFITO 464695</span></p>
-      <p><strong class="block text-base">Avaliação de 50 min a 1h</strong><span class="text-white/65">Individual, sem pressa</span></p>
-      <p><strong class="block text-base">Ortopedia · Neuro · Coluna</strong><span class="text-white/65">Método baseado em evidências</span></p>
-      <p><strong class="block text-base"><a href={instagram} target="_blank" rel="noopener" class="underline decoration-lima underline-offset-4">@dr.garaujo</a></strong><span class="text-white/65">Seg a sex 6:30–20h · Sáb 8h–12h</span></p>
-    </div>
-  </div>
-  <div class="marquee marquee-solid py-3" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Menos dor ✦ Mais movimento ✦ Fisioterapia com evidência ✦ Pilates terapêutico ✦ Viana-MA ✦&nbsp;</span>
-      <span>Menos dor ✦ Mais movimento ✦ Fisioterapia com evidência ✦ Pilates terapêutico ✦ Viana-MA ✦&nbsp;</span>
-    </div>
-  </div>
-</section>
 
 <section data-cap="01 · A dor" class="relative mx-auto max-w-6xl overflow-hidden px-5 py-20 md:py-28">
   <span class="halo-flow halo-flow-light halo-flow-right" aria-hidden="true"></span>
   <span class="cap-num" aria-hidden="true">01</span>
-  <p class="reveal eyebrow text-teal-vital">Capítulo 01 · O ponto de partida</p>
+  <p class="reveal eyebrow text-teal-vital">Capítulo 01 · A dor</p>
   <h2 class="reveal mt-3 max-w-3xl text-4xl font-black leading-[1.02] tracking-tight md:text-6xl">Antes, a dor decidia.<br/><span class="text-teal-vital">Hoje, quem decide é você.</span></h2>
   <div class="antes-hoje mt-12 grid gap-5 md:grid-cols-2">
     <article data-tilt class="card-antes rounded-[2rem] bg-navy-950 p-8 text-white md:p-10">
@@ -159,6 +174,7 @@ const faq = [
       </ul>
     </article>
   </div>
+  <p class="reveal mt-8"><a href="#fisioterapia" class="next-link">Veja se trato o seu caso <span aria-hidden="true">↓</span></a></p>
   <p class="reveal mt-5 text-sm text-navy-800/60">Cada caso é um caso: resultado depende da avaliação. Aqui não há promessa de cura — há método, evidência e acompanhamento.</p>
 </section>
 
@@ -169,7 +185,7 @@ const faq = [
   <div class="relative mx-auto max-w-6xl px-5 py-20 md:py-28">
     <div class="max-w-3xl">
       <div>
-        <p class="reveal eyebrow text-teal-vital">Fisioterapia primeiro</p>
+        <p class="reveal eyebrow text-teal-vital">Capítulo 02 · Seu caso</p>
         <h2 class="reveal mt-3 text-5xl font-black leading-[.98] tracking-tight md:text-7xl">O que<br/><span class="grad-text-dark">eu trato.</span></h2>
         <p class="reveal mt-6 max-w-2xl text-lg leading-relaxed text-navy-800/80">Se a dor limita sua vida, o primeiro passo não é um pacote: é entender o caso e tratar a causa, com evidência e progressão segura.</p>
         <div class="reveal mt-7 flex flex-wrap gap-2.5">
@@ -206,7 +222,7 @@ const faq = [
   <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
     <div class="grid items-center gap-6 md:grid-cols-[1fr_auto]">
       <div>
-        <p class="reveal eyebrow text-lima">Capítulo 03</p>
+        <p class="reveal eyebrow text-lima">Capítulo 03 · Como funciona</p>
         <h2 class="reveal mt-3 max-w-3xl text-4xl font-black leading-[1.02] tracking-tight md:text-6xl">Como funciona.</h2>
       </div>
       <figure class="reveal justify-self-center md:justify-self-end">
@@ -227,17 +243,20 @@ const faq = [
         </li>
       ))}
     </ol>
+    <div class="reveal mt-12 flex flex-wrap items-center gap-4">
+      <a href={calendly} target="_blank" rel="noopener" class="btn btn-arrow inline-block rounded-full bg-verde px-7 py-4 font-extrabold text-white">Agendar avaliação →</a>
+      <p class="text-sm font-medium text-white/65">Você não precisa saber por onde começar. Isso a gente define na avaliação.</p>
+    </div>
   </div>
 </section>
 
 <section id="pilates" data-cap="04 · Continuidade" class="surface-clara relative overflow-hidden">
   <span class="halo-flow halo-flow-light halo-flow-left" aria-hidden="true"></span>
   <span class="cap-num" aria-hidden="true">04</span>
-  <p class="big-word big-word-light" data-bigword aria-hidden="true">FORÇA</p>
   <div class="relative mx-auto max-w-6xl px-5 py-20 md:py-24">
     <div class="grid items-center gap-10 md:grid-cols-2">
       <div>
-        <p class="reveal eyebrow text-teal-vital">Depois, a continuidade</p>
+        <p class="reveal eyebrow text-teal-vital">Capítulo 04 · Continuidade</p>
         <h2 class="reveal mt-3 text-4xl font-black leading-[1.02] tracking-tight md:text-5xl">Pilates para<br/>não voltar<br/>à estaca zero.</h2>
         <p class="reveal mt-5 max-w-md text-lg leading-relaxed text-navy-800/80">Turmas pequenas, aparelhos completos e olhar de fisioterapeuta. Força, mobilidade e postura — no seu ritmo, com baixo impacto.</p>
       </div>
@@ -271,7 +290,7 @@ const faq = [
     <div data-stagger class="mt-8 grid gap-5 md:grid-cols-3">
       {planos.map(p => (
         <article class:list={['plano-card relative rounded-[2rem] p-8 text-center', p.destaque ? 'plano-destaque text-white' : 'bg-white ring-1 ring-navy-900/10']}>
-          {p.destaque && <p class="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-lima px-4 py-1 text-xs font-extrabold uppercase tracking-widest text-navy-950">Mais escolhido</p>}
+          {p.destaque && <p class="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-lima px-4 py-1 text-xs font-extrabold uppercase tracking-widest text-navy-950">Constância</p>}
           <h3 class="font-bold">{p.freq}</h3>
           <p class:list={['mt-1 text-sm', p.destaque ? 'text-white/65' : 'text-navy-800/60']}>{p.nota}</p>
           <p class="mt-5 text-5xl font-black tracking-tight">{p.valor}<span class="text-base font-medium opacity-60">/mês</span></p>
@@ -290,13 +309,14 @@ const faq = [
     <img data-parallax="8" src="/images/avatar-jaleco-novo.svg" alt="Gabriel Araujo de jaleco branco, braços cruzados e sorrindo" width="800" height="1600" loading="lazy" decoding="async" class="aspect-[3/4] w-full object-cover" style="object-position:50% 18%"/>
   </figure>
   <div>
-    <p class="reveal eyebrow text-teal-vital">Quem vai te acompanhar</p>
+    <p class="reveal eyebrow text-teal-vital">Capítulo 05 · Gabriel</p>
     <h2 class="reveal mt-3 text-4xl font-black tracking-tight md:text-6xl">Gabriel<br/>Araujo.</h2>
     <p class="reveal mt-6 text-lg leading-relaxed text-navy-800/85">Fisioterapeuta em Viana-MA, com foco em ortopedia, neuro (incluindo pós-AVC), coluna e ombro. Meu trabalho é um só: <strong>explicar a dor com ciência</strong> e construir, com você, o caminho de volta ao movimento.</p>
     <div class="reveal mt-5 flex flex-wrap gap-2.5"><span class="mini-chip">CREFITO 464695</span><span class="mini-chip">Vitalité · Viana-MA</span><span class="mini-chip">@dr.garaujo</span></div>
     <ul data-stagger class="mt-8 space-y-3 text-[15px] leading-relaxed text-navy-800/85">
       {formacao.map(f => <li class="flex gap-3"><span class="font-black text-verde">✓</span><span>{f}</span></li>)}
     </ul>
+    <p class="reveal mt-9"><a href={calendly} target="_blank" rel="noopener" class="btn btn-arrow inline-block rounded-full bg-navy-950 px-7 py-4 font-extrabold text-white">Agendar avaliação →</a></p>
   </div>
 </section>
 
@@ -317,6 +337,7 @@ const faq = [
   <span class="halo-flow halo-flow-left" aria-hidden="true"></span>
   <span class="cap-num cap-num-dark" aria-hidden="true">06</span>
   <div class="mx-auto max-w-6xl px-5 py-20 text-center md:py-28">
+    <p class="reveal eyebrow text-lima">Capítulo 06 · Começar</p>
     <h2 class="reveal mx-auto max-w-3xl text-4xl font-black leading-[1.02] tracking-tight md:text-6xl">Pronto para se mover <span class="grad-text">sem a dor no comando?</span></h2>
     <p class="reveal mx-auto mt-5 max-w-xl text-lg text-white/75">Agende sua avaliação online. Atendimento na Vitalité, em Viana-MA.</p>
     <div class="reveal mt-9 flex flex-wrap justify-center gap-3">
@@ -356,6 +377,6 @@ const faq = [
   <svg viewBox="0 0 24 24" class="h-7 w-7 fill-current" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg>
 </a>
 <div class="cap-rail" aria-hidden="true"><span class="cap-rail-heart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span class="cap-rail-line"></span><span class="cap-rail-label" id="capLabel">01 · A dor</span></div>
-<script>import "../scripts/transitions.js"; import "../scripts/joint3d.js"; import "../scripts/dynamics.js";</script>
+<script>import "../scripts/transitions.js"; import "../scripts/joint3d.js"; import "../scripts/dynamics.js"; import "../scripts/hero3d.js";</script>
 </body>
 </html>

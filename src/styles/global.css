@@ -488,3 +488,33 @@ section:has(>.halo-flow)>*:not(.halo-flow):not(.cap-num):not(.big-word):not(.tri
   .caminho-pilates{background:linear-gradient(180deg,#12314f,#0b2239)}
   .condicao-badge{top:.6rem;bottom:auto}
 }
+
+/* ===== Site 3: primeira parte (hero) copiada do Site 1 =====
+   Anel 3D circulando atrás da foto + orbes com parallax; o restante
+   da página segue o Site 2 (capítulos, sem triagem, celular conectado). */
+#hero-3d { mix-blend-mode:screen; z-index:0; }
+.hero-orb { transform:translateY(var(--py,0px)); }
+.js-anim .hero-cred { opacity:0; transform:translateY(14px); }
+.js-anim.hero-in .hero-cred { opacity:1; transform:none;
+  transition:opacity .7s .72s var(--ease-soft), transform .7s .72s var(--ease-out); }
+#inicio .btn.bg-verde { color:#fff; } /* cor do botão como no Site 1 */
+@media (prefers-reduced-motion: reduce) { #hero-3d { display:none; } }
+@media (max-width:767px){
+  #inicio .hero-site1-grid { padding-top:6.8rem; padding-bottom:3rem; gap:2.2rem; }
+  #inicio .hero-title { font-size:2.75rem !important; }
+  #inicio .hero-ctas a { text-align:center; }
+  #inicio .hero-photo img { aspect-ratio:4/5; }
+  #inicio .hero-strip { grid-template-columns:1fr; gap:.55rem; padding-top:1.1rem; padding-bottom:1.1rem; }
+}
+
+/* ===== Site 3: decisões da reunião (site + copy + design system) ===== */
+.next-link{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;font-weight:800;color:#0e7c86;text-decoration:underline;text-decoration-color:rgba(163,230,53,.9);text-decoration-thickness:3px;text-underline-offset:6px}
+.next-link:hover{color:#071a2e}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #a3e635;outline-offset:3px;border-radius:.5rem}
+@media (max-width:767px){
+  #inicio .hero-site1-grid{padding-top:6.1rem;padding-bottom:2.4rem;gap:1.7rem}
+  #inicio .hero-title{font-size:2.55rem !important;line-height:1.04}
+  #inicio .hero-sub{margin-top:1.1rem;font-size:1.05rem;line-height:1.55}
+  #inicio .hero-ctas{margin-top:1.5rem}
+  #inicio .hero-photo img{aspect-ratio:4/4.35}
+}
