@@ -18,12 +18,12 @@ const beneficios = [
 ];
 
 const condicoes = [
-  { titulo: 'Coluna e hérnia de disco', texto: 'Dor lombar e cervical tratadas com movimento orientado e evidência — sem repouso prolongado.' },
-  { titulo: 'Ombro', texto: 'Dor, bursite e limitação de movimento com reabilitação progressiva e segura.' },
-  { titulo: 'Joelho e artrose', texto: 'Fortalecimento e função para voltar a andar, subir escada e viver sem medo da dor.' },
-  { titulo: 'Neuro — pós-AVC', texto: 'Reabilitação neurofuncional para recuperar movimento, equilíbrio e independência.' },
-  { titulo: 'Lesões musculares', texto: 'Estiramentos de membros superiores e inferiores com retorno gradual à atividade.' },
-  { titulo: 'Dor persistente', texto: 'Entender a dor com ciência: nem sempre dor significa lesão — e o tratamento muda quando você entende isso.' },
+  { titulo: 'Coluna e hérnia de disco', texto: 'Dor lombar e cervical tratadas com movimento orientado e evidência — sem repouso prolongado.', img: '/images/condicao-coluna.svg', alt: 'Ilustração 3D da coluna vertebral e dos discos intervertebrais' },
+  { titulo: 'Ombro', texto: 'Dor, bursite e limitação de movimento com reabilitação progressiva e segura.', img: '/images/condicao-ombro.svg', alt: 'Ilustração 3D da articulação do ombro' },
+  { titulo: 'Joelho e artrose', texto: 'Fortalecimento e função para voltar a andar, subir escada e viver sem medo da dor.', img: '/images/condicao-joelho.svg', alt: 'Ilustração 3D da articulação do joelho e da cartilagem' },
+  { titulo: 'Neuro — pós-AVC', texto: 'Reabilitação neurofuncional para recuperar movimento, equilíbrio e independência.', img: '/images/condicao-neuro.svg', alt: 'Ilustração 3D do cérebro com vias neurais em destaque' },
+  { titulo: 'Lesões musculares', texto: 'Estiramentos de membros superiores e inferiores com retorno gradual à atividade.', img: '/images/condicao-muscular.svg', alt: 'Ilustração 3D da musculatura da perna' },
+  { titulo: 'Dor persistente', texto: 'Entender a dor com ciência: nem sempre dor significa lesão — e o tratamento muda quando você entende isso.', img: '/images/condicao-dor.svg', alt: 'Ilustração 3D do sistema nervoso humano' },
 ];
 
 const planosPilates = [
@@ -42,6 +42,7 @@ const formacao = [
 
 const faq = [
   { q: 'Tenho dor. Posso fazer Pilates?', a: 'Na maioria dos casos, sim — e é justamente para isso que o Pilates terapêutico existe. Antes de começar, você passa por uma avaliação comigo para o treino ser montado para o seu corpo e para a sua dor, não um treino genérico.' },
+  { q: 'Vim pelo Pilates, mas estou com dor. E agora?', a: 'Você não fica sem caminho. Na avaliação eu entendo a sua dor: se ela pede um cuidado mais específico, começamos pela fisioterapia direcionada e, quando fizer sentido, você segue para o Pilates terapêutico para manter força, mobilidade e confiança no movimento.' },
   { q: 'Preciso de encaminhamento médico?', a: 'Não. Você pode agendar sua avaliação diretamente comigo. Se tiver exames complementares, traga — eles ajudam a montar o plano.' },
   { q: 'Pilates é só alongamento?', a: 'Não. É força, controle, mobilidade e equilíbrio, com aparelhos que usam molas para resistir e assistir o movimento. A evidência mostra que pode ajudar inclusive na dor lombar crônica — sem promessa de cura e sem superioridade milagrosa sobre outros exercícios.' },
   { q: 'Como é a primeira vez?', a: 'A avaliação dura em torno de 50 min a 1h: eu escuto sua história, examino movimento, força e dor, e monto seu plano. Você sai sabendo o que tem, por que dói e qual é o caminho.' },
@@ -180,16 +181,19 @@ const jsonLd = {
         <h2 class="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">Dois caminhos, um objetivo: <span class="text-teal-vital">seu movimento de volta.</span></h2>
       </div>
       <div data-stagger class="mt-10 grid gap-6 md:grid-cols-2">
-        <article class="tilt group relative overflow-hidden rounded-[2rem] bg-navy-900 p-8 text-white shadow-xl">
-          <div aria-hidden="true" class="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-teal-bright/25 blur-3xl transition group-hover:bg-teal-bright/40"></div>
-          <p class="relative text-sm font-bold uppercase tracking-widest text-lima">Estou com dor</p>
-          <h3 class="relative mt-3 text-2xl font-extrabold">Fisioterapia</h3>
-          <ul class="relative mt-5 space-y-2.5 text-white/85">
-            <li>✓ Avaliação completa de 50 min a 1h</li>
-            <li>✓ Plano individual, explicado com ciência</li>
-            <li>✓ Coluna, ombro, joelho e pós-AVC</li>
-          </ul>
-          <a href={whatsappMsg} target="_blank" rel="noopener" class="magnetic relative mt-7 inline-block rounded-full bg-verde px-6 py-3 font-bold text-white transition hover:brightness-110">Agendar minha avaliação</a>
+        <article class="tilt group relative overflow-hidden rounded-[2rem] shadow-xl">
+          <img src="/images/fisio-coluna.svg" alt="Paciente em exercício de reabilitação acompanhado em clínica de fisioterapia" width="1125" height="750" loading="lazy" decoding="async" class="img-parallax absolute inset-0 h-[115%] w-full object-cover" />
+          <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/55 to-transparent"></div>
+          <div class="relative flex h-full flex-col justify-end p-8 pt-40 text-white">
+            <p class="text-sm font-bold uppercase tracking-widest text-lima">Estou com dor</p>
+            <h3 class="mt-2 text-2xl font-extrabold">Fisioterapia</h3>
+            <ul class="mt-4 space-y-2 text-white/90">
+              <li>✓ Avaliação completa de 50 min a 1h</li>
+              <li>✓ Reabilitação direcionada para o seu caso</li>
+              <li>✓ Coluna, ombro, joelho e pós-AVC</li>
+            </ul>
+            <a href="#servicos" class="magnetic mt-6 inline-block w-max rounded-full bg-verde px-6 py-3 font-bold text-white transition hover:brightness-110">Entender como funciona ↓</a>
+          </div>
         </article>
         <article class="tilt group relative overflow-hidden rounded-[2rem] shadow-xl">
           <img src="/images/pilates-turma.svg" alt="Turma pequena praticando Pilates em reformers" width="1123" height="750" loading="lazy" decoding="async" class="img-parallax absolute inset-0 h-[115%] w-full object-cover" />
@@ -268,25 +272,82 @@ const jsonLd = {
       </div>
     </section>
 
-    <!-- Fisioterapia / condições -->
-    <section id="servicos" class="mx-auto max-w-6xl px-5 py-24">
-      <div class="reveal max-w-2xl">
-        <p class="text-sm font-bold uppercase tracking-widest text-teal-vital">Fisioterapia baseada em evidências</p>
-        <h2 class="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">O que eu trato</h2>
-        <p class="mt-3 text-navy-800/80">Avaliação completa, plano individual e acompanhamento próximo — na clínica ou no Pilates terapêutico.</p>
-      </div>
-      <div data-stagger class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {condicoes.map((c) => (
-          <article class="tilt reveal rounded-3xl bg-white p-7 shadow-sm ring-1 ring-navy-900/5 transition hover:shadow-xl">
-            <span aria-hidden="true" class="mb-4 block h-1.5 w-10 rounded-full bg-gradient-to-r from-teal-bright to-lima"></span>
-            <h3 class="font-bold text-teal-vital">{c.titulo}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-navy-800/85">{c.texto}</p>
-          </article>
-        ))}
-      </div>
-      <div class="reveal mt-10 flex flex-col items-start justify-between gap-5 rounded-[2rem] bg-mint p-8 md:flex-row md:items-center">
-        <p class="max-w-2xl font-semibold">Não sabe se o seu caso tem tratamento? A primeira avaliação dura em torno de 50 min a 1h — traga exames complementares, se tiver.</p>
-        <a href={whatsappMsg} target="_blank" rel="noopener" class="magnetic shrink-0 rounded-full bg-navy-900 px-7 py-3.5 font-bold text-white transition hover:bg-navy-800">Perguntar no WhatsApp</a>
+    <!-- FISIOTERAPIA: reabilitação direcionada, no mesmo nível do Pilates -->
+    <section id="servicos" class="relative overflow-hidden bg-gradient-to-br from-mint via-white to-mint">
+      <div data-parallax="12" aria-hidden="true" class="pointer-events-none absolute -right-24 top-0 h-96 w-96 rounded-full bg-teal-bright/25 blur-3xl"></div>
+      <div data-parallax="-10" aria-hidden="true" class="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-lima/25 blur-3xl"></div>
+      <div class="relative mx-auto max-w-6xl px-5 py-24">
+        <div class="reveal max-w-3xl">
+          <p class="text-sm font-bold uppercase tracking-widest text-teal-vital">Fisioterapia · Reabilitação direcionada</p>
+          <h2 class="mt-3 text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">Você não sai daqui<br /><span class="grad-text">sem um caminho.</span></h2>
+          <p class="mt-5 text-lg leading-relaxed text-navy-800/85">
+            Chegou querendo Pilates, mas a dor pede cuidado específico? A avaliação mostra o
+            caminho: <strong>fisioterapia direcionada</strong> primeiro, Pilates terapêutico quando fizer sentido.
+          </p>
+        </div>
+
+        <div class="mt-14 grid items-center gap-10 lg:grid-cols-2">
+          <div class="reveal relative">
+            <figure class="overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-navy-900/10">
+              <img src="/images/fisio-reabilitacao.svg" alt="Sessão de fisioterapia com exercício de reabilitação da perna acompanhado de perto" width="1125" height="750" loading="lazy" decoding="async" class="img-parallax aspect-[4/3] w-full scale-110 object-cover" />
+            </figure>
+            <div class="absolute -left-2 top-6 -rotate-2 rounded-2xl bg-navy-950 px-4 py-2 text-sm font-extrabold text-white shadow-xl">Avaliação individual<br /><span class="text-xs font-bold text-lima">50 min a 1h, sem pressa</span></div>
+            <div class="absolute -bottom-6 right-4 rotate-2 rounded-2xl bg-lima px-4 py-2 text-sm font-extrabold text-navy-950 shadow-xl">Plano para o seu caso<br /><span class="text-xs font-bold">não um protocolo genérico</span></div>
+          </div>
+          <div data-stagger class="space-y-4">
+            <article class="tilt flex gap-5 rounded-[2rem] bg-white p-7 shadow-lg ring-1 ring-navy-900/5">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-teal-bright to-teal-vital text-lg font-extrabold text-white">1</span>
+              <div>
+                <h3 class="text-lg font-extrabold">Avaliação completa</h3>
+                <p class="mt-1.5 leading-relaxed text-navy-800/85">Escuto a sua história, examino movimento, força e dor. Você sai entendendo o que tem, por que dói e qual é o caminho — traga exames complementares, se tiver.</p>
+              </div>
+            </article>
+            <article class="tilt flex gap-5 rounded-[2rem] bg-navy-950 p-7 text-white shadow-xl">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-lima text-lg font-extrabold text-navy-950">2</span>
+              <div>
+                <h3 class="text-lg font-extrabold">Reabilitação direcionada</h3>
+                <p class="mt-1.5 leading-relaxed text-white/85">Se a dor pede cuidado específico, o tratamento é focado nela: exercício terapêutico progressivo, terapia manual e recursos da clínica, com dose e evolução ajustadas à sua resposta.</p>
+              </div>
+            </article>
+            <article class="tilt flex gap-5 rounded-[2rem] bg-white p-7 shadow-lg ring-1 ring-navy-900/5">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-lima to-verde text-lg font-extrabold text-navy-950">3</span>
+              <div>
+                <h3 class="text-lg font-extrabold">Continuidade no Pilates terapêutico</h3>
+                <p class="mt-1.5 leading-relaxed text-navy-800/85">Quando o corpo está pronto, o Pilates entra para manter força, mobilidade e confiança — para a dor não voltar a mandar na sua rotina.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="reveal mt-16 max-w-2xl">
+          <p class="text-sm font-bold uppercase tracking-widest text-teal-vital">Condições tratadas</p>
+          <h3 class="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">O que eu trato</h3>
+        </div>
+        <div data-stagger class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {condicoes.map((c) => (
+            <article class="tilt reveal overflow-hidden rounded-[2rem] bg-white shadow-sm ring-1 ring-navy-900/5 transition hover:shadow-xl">
+              <img src={c.img} alt={c.alt} width="800" height="500" loading="lazy" decoding="async" class="aspect-[16/10] w-full object-cover" />
+              <div class="p-7">
+                <h4 class="text-lg font-extrabold text-teal-vital">{c.titulo}</h4>
+                <p class="mt-2 text-sm leading-relaxed text-navy-800/85">{c.texto}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div class="reveal relative mt-12 overflow-hidden rounded-[2rem] bg-navy-950 p-8 text-white shadow-2xl md:p-10">
+          <div aria-hidden="true" class="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-lima/20 blur-3xl"></div>
+          <div class="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+            <div class="max-w-2xl">
+              <h3 class="text-2xl font-extrabold">Não sabe por onde começar?</h3>
+              <p class="mt-2 leading-relaxed text-white/85">É para isso que serve a avaliação: eu te digo, com ciência, se o seu caminho é fisioterapia, Pilates terapêutico — ou os dois, na ordem certa.</p>
+            </div>
+            <div class="flex shrink-0 flex-wrap gap-3">
+              <a href={calendly} target="_blank" rel="noopener" class="magnetic rounded-full bg-verde px-7 py-3.5 font-bold text-white transition hover:brightness-110">Agendar avaliação</a>
+              <a href={wa('Olá, Gabriel! Estou com dor e não sei se começo pela fisioterapia ou pelo Pilates. Pode me orientar?')} target="_blank" rel="noopener" class="magnetic rounded-full border border-white/40 px-7 py-3.5 font-semibold transition hover:bg-white/10">Perguntar no WhatsApp</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -395,7 +456,7 @@ const jsonLd = {
               <p class="mt-2 text-white/85"><a class="underline decoration-teal-bright underline-offset-4" href={instagram} target="_blank" rel="noopener">@dr.garaujo</a><br />Conteúdo sobre dor e movimento</p>
             </div>
           </div>
-          <p class="mt-10 text-xs text-white/50">Imagens de Pilates: Pexels (Ahmet Kurt, Gustavo Fring e Lê Đức) — fotos ilustrativas do método.</p>
+          <p class="mt-10 text-xs text-white/50">Imagens de Pilates e fisioterapia: Pexels (Ahmet Kurt, Gustavo Fring, Lê Đức e Funkcinės Terapijos Centras) — fotos ilustrativas do método.</p>
         </div>
       </div>
       <footer class="relative border-t border-white/10 py-6 text-center text-sm text-white/65">
