@@ -59,6 +59,7 @@ const iconesProcesso = ['search','lightbulb','activity','trending'];
 const iconesBeneficios = ['dumbbell','footprints','scale','shield','heart','zap'];
 const iconesCondicoes = ['layers','circleDot','footprints','brain','zap','heart'];
 const formacao = ['Graduado em Fisioterapia pela UNDB','Pós-graduando em Fisioterapia Traumato-Ortopédica','Formação Completa em Pilates — Solo, Bola e Aparelhos (180h)','Capacitação em CIF (CREFITO-16), Método McKenzie e estudo da dor','Dry Needling e reabilitação neurofuncional'];
+const atualizacao = ['GRASP — dor no ombro (UFSCar)','Reabilitação pós-AVE (UNA-SUS/UFMA)','Entendendo a dor crônica (UFES)','Neurociência Integrativa — Dor (UFRGS)'];
 const faq = [
   ['Preciso de encaminhamento médico?','Não. Você agenda a avaliação diretamente comigo. Se tiver exames, traga — eles ajudam a montar o plano.'],
   ['Tenho dor. Posso fazer Pilates?','Na maioria dos casos, sim. Antes, você passa pela avaliação para o treino ser montado para o seu corpo — não um treino genérico.'],
@@ -312,6 +313,12 @@ const faq = [
     <ul data-stagger class="mt-8 space-y-3 text-[15px] leading-relaxed text-navy-800/85">
       {formacao.map(f => <li class="flex gap-3"><span class="font-black text-verde">✓</span><span>{f}</span></li>)}
     </ul>
+    <div class="reveal mt-7 rounded-3xl border border-teal-vital/20 bg-teal-vital/[0.07] p-5">
+      <p class="text-xs font-black uppercase tracking-[0.18em] text-teal-vital">Capacitações complementares</p>
+      <ul class="mt-3 space-y-2 text-[15px] leading-relaxed text-navy-800/85">
+        {atualizacao.map(c => <li class="flex gap-3"><span class="font-black text-teal-vital">✓</span><span>{c}</span></li>)}
+      </ul>
+    </div>
     <p class="reveal mt-9"><a href={calendly} target="_blank" rel="noopener" class="btn btn-arrow inline-block rounded-full bg-navy-950 px-7 py-4 font-extrabold text-white">Agendar avaliação →</a></p>
   </div>
 </section>
