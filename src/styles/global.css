@@ -139,20 +139,3 @@ section[id] { scroll-margin-top: 5rem; }
 .step-num--navy { background: linear-gradient(135deg,#123a5e,#071a2e); color:#fff; }
 .step-num--lime { background: linear-gradient(135deg,#bef264,#a3e635); color:#071a2e; }
 
-/* Avatar com tracking do olhar: corpo/paciente fixos, cabeça e olhos
-   em camadas recortadas da mesma imagem com máscara suave. */
-.avatar-track { perspective: 900px; }
-.avatar-card { transform-style: preserve-3d; will-change: transform; }
-.avatar-img { transform: scale(1.04); will-change: transform; }
-.avatar-head {
-  transform-origin: 61.7% 27.5%;
-  -webkit-mask-image: radial-gradient(ellipse 18.5% 11% at 61.7% 18.7%, #000 78%, transparent 99%);
-  mask-image: radial-gradient(ellipse 18.5% 11% at 61.7% 18.7%, #000 78%, transparent 99%);
-  will-change: transform;
-}
-.avatar-eyes {
-  -webkit-mask-image: radial-gradient(ellipse 12.5% 3% at 62.5% 16.7%, #000 66%, transparent 98%);
-  mask-image: radial-gradient(ellipse 12.5% 3% at 62.5% 16.7%, #000 66%, transparent 98%);
-  will-change: transform;
-}
-.avatar-badge { will-change: transform; }

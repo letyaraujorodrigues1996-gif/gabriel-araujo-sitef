@@ -113,8 +113,8 @@ const jsonLd = {
       <div class="header-inner mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
         <a href="#inicio" class="font-bold tracking-tight">Gabriel Araujo <span class="text-teal-bright">· Vitalité</span></a>
         <nav aria-label="Navegação principal" class="hidden gap-6 text-sm md:flex">
-          <a class="hover:text-teal-bright transition" href="#pilates">Pilates</a>
           <a class="hover:text-teal-bright transition" href="#servicos">Fisioterapia</a>
+          <a class="hover:text-teal-bright transition" href="#pilates">Pilates</a>
           <a class="hover:text-teal-bright transition" href="#sobre">Sobre</a>
           <a class="hover:text-teal-bright transition" href="#planos">Planos</a>
           <a class="hover:text-teal-bright transition" href="#contato">Contato</a>
@@ -142,7 +142,7 @@ const jsonLd = {
           </p>
           <div class="hero-ctas mt-9 flex flex-wrap gap-3">
             <a href={whatsappMsg} target="_blank" rel="noopener" class="magnetic rounded-full bg-verde px-7 py-3.5 font-bold text-white shadow-lg shadow-verde/30 transition hover:brightness-110">Chamar no WhatsApp</a>
-            <a href="#pilates" class="magnetic rounded-full border border-white/40 px-7 py-3.5 font-semibold transition hover:bg-white/10">Ver benefícios do Pilates ↓</a>
+            <a href="#servicos" class="magnetic rounded-full border border-white/40 px-7 py-3.5 font-semibold transition hover:bg-white/10">Veja se trato o seu caso ↓</a>
           </div>
           <p class="hero-cred mt-7 text-sm text-white/70">Gabriel Araujo · CREFITO 464695 · <a class="underline decoration-teal-bright underline-offset-4" href={instagram} target="_blank" rel="noopener">@dr.garaujo</a></p>
         </div>
@@ -182,7 +182,7 @@ const jsonLd = {
       </div>
       <div data-stagger class="mt-10 grid gap-6 md:grid-cols-2">
         <article class="tilt group relative overflow-hidden rounded-[2rem] shadow-xl">
-          <img src="/images/fisio-coluna.svg" alt="Fisioterapeuta acompanhando paciente em exercício de reabilitação na maca" width="1500" height="1000" loading="lazy" decoding="async" class="img-parallax absolute inset-0 h-[115%] w-full object-cover" />
+          <img src="/images/fisio-rapaz-moca.svg" alt="Fisioterapeuta tratando o ombro de um paciente jovem durante sessão de fisioterapia" width="1600" height="1067" loading="lazy" decoding="async" class="img-parallax absolute inset-0 h-[115%] w-full object-cover" />
           <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/55 to-transparent"></div>
           <div class="relative flex h-full flex-col justify-end p-8 pt-40 text-white">
             <p class="text-sm font-bold uppercase tracking-widest text-lima">Estou com dor</p>
@@ -295,17 +295,7 @@ const jsonLd = {
           </p>
         </div>
 
-        <div class="mt-14 grid items-stretch gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-          <div class="avatar-track reveal relative mx-auto w-full max-w-[22rem] sm:max-w-md lg:max-w-none">
-            <figure class="avatar-card relative overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-navy-900/10">
-              <img src="/images/fisio-gabriel.svg" alt="Avatar de Gabriel Araujo, fisioterapeuta, tratando uma paciente na maca na Vitalité" width="872" height="1480" loading="lazy" decoding="async" class="avatar-img aspect-[109/185] w-full object-cover" />
-              <img src="/images/fisio-gabriel.svg" alt="" aria-hidden="true" width="872" height="1480" loading="lazy" decoding="async" class="avatar-head pointer-events-none absolute inset-0 h-full w-full object-cover" />
-              <img src="/images/fisio-gabriel.svg" alt="" aria-hidden="true" width="872" height="1480" loading="lazy" decoding="async" class="avatar-eyes pointer-events-none absolute inset-0 h-full w-full object-cover" />
-            </figure>
-            <div data-depth="14" class="avatar-badge absolute -top-5 left-5 -rotate-2 rounded-2xl bg-navy-950 px-4 py-2 text-sm font-extrabold text-white shadow-xl">Avaliação individual<br /><span class="text-xs font-bold text-lima">50 min a 1h, sem pressa</span></div>
-            <div data-depth="10" class="avatar-badge absolute -bottom-6 right-4 rotate-2 rounded-2xl bg-lima px-4 py-2 text-sm font-extrabold text-navy-950 shadow-xl">Plano para o seu caso<br /><span class="text-xs font-bold">não um protocolo genérico</span></div>
-          </div>
-
+        <div class="mx-auto mt-14 max-w-3xl">
           <ol data-stagger class="path-steps" aria-label="Como funciona: chegou com dor, avaliação, fisioterapia direcionada e Pilates terapêutico">
             <svg class="path-trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
               <defs>
