@@ -52,7 +52,7 @@ O `vercel.json` já define framework Astro, build `npm run build` e saída `dist
 ## Regras de conteúdo (não alterar sem o Gabriel)
 - Nome profissional: **Gabriel Araujo** (sem acento) · Instagram **@dr.garaujo**
 - Só a foto sentado com fundo vermelho.
-- Só valores de Pilates no site (R$ 170 / R$ 200 / R$ 360) — valores de
+- Só valores de Pilates no site (R$ 180 / R$ 220 / R$ 360) — valores de
   consulta/avaliação/sessões **não** aparecem (curiosidade → WhatsApp).
 - Não divulgar quantidade de alunos ativos. "Turmas pequenas" pode ficar.
 - Não inventar depoimentos, resultados ou credenciais.

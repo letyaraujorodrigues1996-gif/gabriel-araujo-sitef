@@ -2,9 +2,19 @@
 import '../styles/global.css';
 
 const whatsapp = 'https://wa.me/5598988273260';
-const whatsappMsg = `${whatsapp}?text=${encodeURIComponent('Olá, Gabriel! Vim pelo site e quero agendar uma avaliação.')}`;
+const wa = (msg) => `${whatsapp}?text=${encodeURIComponent(msg)}`;
+const whatsappMsg = wa('Olá, Gabriel! Vim pelo site e quero agendar uma avaliação.');
 const calendly = 'https://calendly.com/sr-gabriel-ara/avaliacao-de-fisioterapia';
 const instagram = 'https://www.instagram.com/dr.garaujo';
+
+const beneficios = [
+  { n: '01', titulo: 'Menos dor no dia a dia', texto: 'Movimento orientado pode ajudar a reduzir a dor e a rigidez — sem repouso prolongado e sem promessa milagrosa.', cor: 'text-lima' },
+  { n: '02', titulo: 'Força de verdade', texto: 'Aparelhos com molas trabalham o corpo inteiro: pernas, braços e o centro que sustenta a coluna.', cor: 'text-teal-bright' },
+  { n: '03', titulo: 'Postura e coluna', texto: 'Controle e alinhamento para sentar, levantar e carregar peso com mais segurança.', cor: 'text-lima' },
+  { n: '04', titulo: 'Mobilidade', texto: 'Articulações se movendo com amplitude e controle — o corpo volta a fazer o que fazia.', cor: 'text-teal-bright' },
+  { n: '05', titulo: 'Equilíbrio e confiança', texto: 'Estabilidade para andar, subir escada e viver sem medo de cair ou de travar.', cor: 'text-lima' },
+  { n: '06', titulo: 'Energia e disposição', texto: 'Treino de baixo impacto, no seu ritmo, que deixa o corpo acordado — não destruído.', cor: 'text-teal-bright' },
+];
 
 const condicoes = [
   { titulo: 'Coluna e hérnia de disco', texto: 'Dor lombar e cervical tratadas com movimento orientado e evidência — sem repouso prolongado.' },
@@ -12,13 +22,13 @@ const condicoes = [
   { titulo: 'Joelho e artrose', texto: 'Fortalecimento e função para voltar a andar, subir escada e viver sem medo da dor.' },
   { titulo: 'Neuro — pós-AVC', texto: 'Reabilitação neurofuncional para recuperar movimento, equilíbrio e independência.' },
   { titulo: 'Lesões musculares', texto: 'Estiramentos de membros superiores e inferiores com retorno gradual à atividade.' },
-  { titulo: 'Dor persistente', texto: 'Entender a dor com ciência: nem sempre dor é lesão — e o tratamento muda quando você entende isso.' },
+  { titulo: 'Dor persistente', texto: 'Entender a dor com ciência: nem sempre dor significa lesão — e o tratamento muda quando você entende isso.' },
 ];
 
 const planosPilates = [
-  { freq: '2x por semana', valor: 'R$ 170', destaque: false },
-  { freq: '3x por semana', valor: 'R$ 200', destaque: true },
-  { freq: '4x por semana', valor: 'R$ 360', destaque: false },
+  { freq: '2x por semana', valor: 'R$ 180', destaque: false, nota: 'Para começar e criar o hábito' },
+  { freq: '3x por semana', valor: 'R$ 220', destaque: true, nota: 'O ritmo de quem quer resultado consistente' },
+  { freq: '4x por semana', valor: 'R$ 360', destaque: false, nota: 'Intensidade máxima, evolução acelerada' },
 ];
 
 const formacao = [
@@ -27,6 +37,14 @@ const formacao = [
   'Formação Completa em Pilates — Solo, Bola e Aparelhos (180h)',
   'Capacitação em CIF (CREFITO-16), Método McKenzie e estudo da dor',
   'Dry Needling e reabilitação neurofuncional',
+];
+
+const faq = [
+  { q: 'Tenho dor. Posso fazer Pilates?', a: 'Na maioria dos casos, sim — e é justamente para isso que o Pilates terapêutico existe. Antes de começar, você passa por uma avaliação comigo para o treino ser montado para o seu corpo e para a sua dor, não um treino genérico.' },
+  { q: 'Preciso de encaminhamento médico?', a: 'Não. Você pode agendar sua avaliação diretamente comigo. Se tiver exames complementares, traga — eles ajudam a montar o plano.' },
+  { q: 'Pilates é só alongamento?', a: 'Não. É força, controle, mobilidade e equilíbrio, com aparelhos que usam molas para resistir e assistir o movimento. A evidência mostra que pode ajudar inclusive na dor lombar crônica — sem promessa de cura e sem superioridade milagrosa sobre outros exercícios.' },
+  { q: 'Como é a primeira vez?', a: 'A avaliação dura em torno de 50 min a 1h: eu escuto sua história, examino movimento, força e dor, e monto seu plano. Você sai sabendo o que tem, por que dói e qual é o caminho.' },
+  { q: 'Onde fica e quais são os horários?', a: 'Vitalité Fisioterapia e Pilates, R. Dois de Novembro, 195, Viana-MA. Segunda a sexta das 6:30 às 20h e sábado das 8h às 12h. Turmas de Pilates de manhã, tarde e noite.' },
 ];
 
 const jsonLd = {
@@ -45,7 +63,7 @@ const jsonLd = {
   openingHours: ['Mo-Fr 06:30-20:00', 'Sa 08:00-12:00'],
   url: 'https://gabriel-araujo-site.vercel.app',
   image: 'https://gabriel-araujo-site.vercel.app/images/gabriel-sentado-fundo-vermelho.jpg',
-  priceRange: 'R$ 170–R$ 360',
+  priceRange: 'R$ 180–R$ 360',
   areaServed: { '@type': 'City', name: 'Viana' },
   founder: { '@type': 'Person', name: 'Gabriel Araujo', jobTitle: 'Fisioterapeuta', sameAs: [instagram] },
   sameAs: [instagram],
@@ -78,166 +96,316 @@ const jsonLd = {
     <meta name="twitter:description" content="Menos dor, mais movimento. Fisioterapia e Pilates na Vitalité, Viana-MA." />
     <meta name="twitter:image" content="https://gabriel-araujo-site.vercel.app/images/gabriel-sentado-fundo-vermelho.jpg" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('fluid');
+        setTimeout(() => { if (!window.__fluidReady) document.documentElement.classList.remove('fluid'); }, 1500);
+      }
+    </script>
   </head>
   <body>
     <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-navy-900">Pular para o conteúdo</a>
-    <!-- Header -->
     <header class="fixed inset-x-0 top-0 z-50 backdrop-blur-md bg-navy-950/70 text-white">
-      <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
+      <div class="header-inner mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
         <a href="#inicio" class="font-bold tracking-tight">Gabriel Araujo <span class="text-teal-bright">· Vitalité</span></a>
         <nav aria-label="Navegação principal" class="hidden gap-6 text-sm md:flex">
-          <a class="hover:text-teal-bright transition" href="#servicos">Serviços</a>
           <a class="hover:text-teal-bright transition" href="#pilates">Pilates</a>
+          <a class="hover:text-teal-bright transition" href="#servicos">Fisioterapia</a>
           <a class="hover:text-teal-bright transition" href="#sobre">Sobre</a>
+          <a class="hover:text-teal-bright transition" href="#planos">Planos</a>
           <a class="hover:text-teal-bright transition" href="#contato">Contato</a>
         </nav>
-        <a href={calendly} target="_blank" rel="noopener" class="rounded-full bg-verde px-4 py-2 text-sm font-semibold text-white transition hover:brightness-110">Agendar avaliação</a>
+        <a href={calendly} target="_blank" rel="noopener" class="magnetic rounded-full bg-verde px-4 py-2 text-sm font-semibold text-white transition hover:brightness-110">Agendar avaliação</a>
       </div>
+      <div id="scroll-progress" aria-hidden="true" class="h-0.5 bg-gradient-to-r from-teal-bright via-lima to-verde"></div>
     </header>
 
     <main id="conteudo">
-    <!-- Hero -->
-    <section id="inicio" class="hero-bg text-white">
-      <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-20 pt-32 md:grid-cols-2">
-        <div class="reveal is-visible">
-          <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-teal-bright">Ortopedia · Neuro · Coluna</p>
-          <h1 class="text-4xl font-extrabold leading-tight md:text-5xl">Menos dor,<br />mais movimento.</h1>
-          <p class="mt-5 max-w-md text-lg text-white/85">
-            Fisioterapia baseada em evidências e Pilates terapêutico na Vitalité, em Viana-MA.
-            Explicar a dor com ciência — e devolver o seu movimento.
+    <!-- HERO + assinatura 3D -->
+    <section id="inicio" class="hero-bg relative overflow-hidden text-white">
+      <canvas id="hero-3d" aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-1000"></canvas>
+      <div data-parallax="18" aria-hidden="true" class="pointer-events-none absolute -right-24 top-16 h-80 w-80 rounded-full bg-teal-bright/25 blur-3xl"></div>
+      <div data-parallax="-14" aria-hidden="true" class="pointer-events-none absolute -left-28 bottom-24 h-72 w-72 rounded-full bg-lima/15 blur-3xl"></div>
+      <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-32 md:grid-cols-2 md:pb-24">
+        <div class="hero-anim">
+          <p class="hero-eyebrow mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-lima ring-1 ring-white/15">
+            <span class="h-2 w-2 rounded-full bg-lima"></span> Ortopedia · Neuro · Coluna · Pilates
           </p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a href={whatsappMsg} target="_blank" rel="noopener" class="rounded-full bg-verde px-6 py-3 font-semibold text-white transition hover:brightness-110">Chamar no WhatsApp</a>
-            <a href={calendly} target="_blank" rel="noopener" class="rounded-full border border-white/40 px-6 py-3 font-semibold transition hover:bg-white/10">Agendar online</a>
+          <h1 class="hero-title text-[2.75rem] font-extrabold leading-[1.02] tracking-tight md:text-6xl">Menos dor,<br /><span class="grad-text">mais movimento.</span></h1>
+          <p class="hero-sub mt-6 max-w-md text-lg leading-relaxed text-white/85">
+            Fisioterapia baseada em evidências e Pilates terapêutico na Vitalité, em Viana-MA.
+            Você entende a sua dor com ciência — e volta a se mover com confiança.
+          </p>
+          <div class="hero-ctas mt-9 flex flex-wrap gap-3">
+            <a href={whatsappMsg} target="_blank" rel="noopener" class="magnetic rounded-full bg-verde px-7 py-3.5 font-bold text-white shadow-lg shadow-verde/30 transition hover:brightness-110">Chamar no WhatsApp</a>
+            <a href="#pilates" class="magnetic rounded-full border border-white/40 px-7 py-3.5 font-semibold transition hover:bg-white/10">Ver benefícios do Pilates ↓</a>
           </div>
-          <p class="mt-6 text-sm text-white/70">Gabriel Araujo · CREFITO 464695 · <a class="underline decoration-teal-bright underline-offset-4" href={instagram} target="_blank" rel="noopener">@dr.garaujo</a></p>
+          <p class="hero-cred mt-7 text-sm text-white/70">Gabriel Araujo · CREFITO 464695 · <a class="underline decoration-teal-bright underline-offset-4" href={instagram} target="_blank" rel="noopener">@dr.garaujo</a></p>
         </div>
-        <div class="reveal is-visible mx-auto w-full max-w-sm">
-          <img
-            src="/images/gabriel-sentado-fundo-vermelho.svg"
-            alt="Gabriel Araujo, fisioterapeuta, sentado"
-            width="931" height="1400" loading="eager" fetchpriority="high" decoding="async"
-            class="aspect-[2/3] w-full rounded-3xl object-cover shadow-2xl shadow-black/40"
-          />
+        <div class="hero-anim relative mx-auto w-full max-w-sm">
+          <div class="hero-photo relative overflow-hidden rounded-[2rem] shadow-2xl shadow-black/50 ring-1 ring-white/20">
+            <img src="/images/gabriel-sentado-fundo-vermelho.svg" alt="Gabriel Araujo, fisioterapeuta, sentado"
+              width="931" height="1400" loading="eager" fetchpriority="high" decoding="async"
+              class="aspect-[4/5] w-full scale-[1.16] object-cover will-change-transform" />
+          </div>
         </div>
       </div>
-      <div class="border-t border-white/10">
-        <div class="mx-auto grid max-w-6xl gap-3 px-5 py-5 text-center text-sm text-white/85 sm:grid-cols-3">
-          <p>Método 100% baseado em evidências</p>
-          <p>Pilates terapêutico — turmas pequenas, manhã, tarde e noite</p>
-          <p>Seg a sex 6:30–20h · Sáb 8h–12h</p>
+      <div class="relative border-t border-white/10 bg-navy-950/40 backdrop-blur-sm">
+        <div class="hero-strip mx-auto grid max-w-6xl gap-3 px-5 py-5 text-center text-sm font-medium text-white/85 sm:grid-cols-3">
+          <p>✓ Método 100% baseado em evidências</p>
+          <p>✓ Avaliação individual, plano para o seu corpo</p>
+          <p>✓ Seg a sex 6:30–20h · Sáb 8h–12h</p>
         </div>
       </div>
     </section>
 
-    <!-- Serviços / condições -->
-    <section id="servicos" class="mx-auto max-w-6xl px-5 py-20">
-      <div class="reveal">
-        <h2 class="text-3xl font-extrabold md:text-4xl">O que eu trato</h2>
-        <p class="mt-3 max-w-2xl text-navy-800/80">Avaliação completa, plano individual e acompanhamento próximo — na clínica ou no Pilates terapêutico.</p>
+    <!-- Faixa autoral em movimento -->
+    <div aria-hidden="true" class="marquee overflow-hidden bg-lima py-3 text-navy-950">
+      <div class="marquee-track flex w-max gap-8 whitespace-nowrap text-sm font-extrabold uppercase tracking-widest">
+        {Array.from({ length: 2 }).map(() => (
+          <span class="flex gap-8">
+            <span>Força</span><span>✦</span><span>Mobilidade</span><span>✦</span><span>Postura</span><span>✦</span><span>Equilíbrio</span><span>✦</span><span>Menos dor</span><span>✦</span><span>Mais movimento</span><span>✦</span><span>Vitalité · Viana-MA</span><span>✦</span>
+          </span>
+        ))}
       </div>
-      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    </div>
+
+    <!-- Duas trilhas -->
+    <section class="mx-auto max-w-6xl px-5 py-20">
+      <div class="reveal max-w-2xl">
+        <p class="text-sm font-bold uppercase tracking-widest text-teal-vital">Por onde você começa?</p>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">Dois caminhos, um objetivo: <span class="text-teal-vital">seu movimento de volta.</span></h2>
+      </div>
+      <div data-stagger class="mt-10 grid gap-6 md:grid-cols-2">
+        <article class="tilt group relative overflow-hidden rounded-[2rem] bg-navy-900 p-8 text-white shadow-xl">
+          <div aria-hidden="true" class="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-teal-bright/25 blur-3xl transition group-hover:bg-teal-bright/40"></div>
+          <p class="relative text-sm font-bold uppercase tracking-widest text-lima">Estou com dor</p>
+          <h3 class="relative mt-3 text-2xl font-extrabold">Fisioterapia</h3>
+          <ul class="relative mt-5 space-y-2.5 text-white/85">
+            <li>✓ Avaliação completa de 50 min a 1h</li>
+            <li>✓ Plano individual, explicado com ciência</li>
+            <li>✓ Coluna, ombro, joelho e pós-AVC</li>
+          </ul>
+          <a href={whatsappMsg} target="_blank" rel="noopener" class="magnetic relative mt-7 inline-block rounded-full bg-verde px-6 py-3 font-bold text-white transition hover:brightness-110">Agendar minha avaliação</a>
+        </article>
+        <article class="tilt group relative overflow-hidden rounded-[2rem] shadow-xl">
+          <img src="/images/pilates-turma.svg" alt="Turma pequena praticando Pilates em reformers" width="1123" height="750" loading="lazy" decoding="async" class="img-parallax absolute inset-0 h-[115%] w-full object-cover" />
+          <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/55 to-transparent"></div>
+          <div class="relative flex h-full flex-col justify-end p-8 pt-40 text-white">
+            <p class="text-sm font-bold uppercase tracking-widest text-lima">Quero me fortalecer</p>
+            <h3 class="mt-2 text-2xl font-extrabold">Pilates terapêutico</h3>
+            <ul class="mt-4 space-y-2 text-white/90">
+              <li>✓ Turmas pequenas, olhar de fisioterapeuta</li>
+              <li>✓ Aparelhos completos, treino no seu ritmo</li>
+              <li>✓ Força, postura e disposição</li>
+            </ul>
+            <a href="#pilates" class="magnetic mt-6 inline-block w-max rounded-full bg-lima px-6 py-3 font-bold text-navy-950 transition hover:brightness-105">Conhecer os benefícios ↓</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PILATES: benefícios ANTES do valor -->
+    <section id="pilates" class="relative overflow-hidden bg-navy-950 text-white">
+      <div data-parallax="12" aria-hidden="true" class="pointer-events-none absolute right-0 top-0 h-96 w-96 rounded-full bg-teal-vital/30 blur-3xl"></div>
+      <div data-parallax="-10" aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 h-80 w-80 rounded-full bg-lima/10 blur-3xl"></div>
+      <div class="relative mx-auto max-w-6xl px-5 py-24">
+        <div class="reveal max-w-3xl">
+          <p class="text-sm font-bold uppercase tracking-widest text-lima">Pilates terapêutico · Vitalité</p>
+          <h2 class="mt-3 text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">Não é só alongamento.<br /><span class="grad-text">É o seu corpo funcionando melhor.</span></h2>
+          <p class="mt-5 text-lg leading-relaxed text-white/80">
+            Antes de falar de valor, veja o que muda: com acompanhamento de fisioterapeuta e
+            turmas pequenas, cada exercício é ajustado para o seu corpo — seja para sair da dor,
+            ganhar força ou simplesmente voltar a se mover bem.
+          </p>
+        </div>
+
+        <div class="mt-14 grid items-center gap-10 lg:grid-cols-2">
+          <div class="reveal relative">
+            <figure class="overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-white/15">
+              <img src="/images/pilates-turma.svg" alt="Alunas em turma pequena de Pilates nos reformers" width="1123" height="750" loading="lazy" decoding="async" class="img-parallax aspect-[4/3] w-full scale-110 object-cover" />
+            </figure>
+            <figure class="absolute -bottom-10 -right-2 hidden w-56 rotate-3 overflow-hidden rounded-3xl shadow-2xl ring-4 ring-navy-950 sm:block">
+              <img src="/images/pilates-bola.svg" alt="Aluna em equilíbrio no reformer com bola" width="500" height="750" loading="lazy" decoding="async" class="aspect-[3/4] w-full object-cover" />
+            </figure>
+            <div class="absolute -left-2 top-6 -rotate-2 rounded-2xl bg-lima px-4 py-2 text-sm font-extrabold text-navy-950 shadow-xl">Baixo impacto<br /><span class="text-xs font-bold">seguro para as articulações</span></div>
+          </div>
+          <div data-stagger class="grid gap-4 sm:grid-cols-2">
+            {beneficios.map((b) => (
+              <article class="tilt rounded-3xl bg-white/[0.06] p-6 ring-1 ring-white/10 backdrop-blur-sm transition hover:bg-white/[0.1]">
+                <p class:list={['text-sm font-extrabold tracking-widest', b.cor]}>{b.n}</p>
+                <h3 class="mt-2 font-bold">{b.titulo}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-white/75">{b.texto}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <!-- Galeria / experiência -->
+        <div data-stagger class="mt-24 grid gap-5 md:grid-cols-3">
+          <figure class="group relative overflow-hidden rounded-[2rem] md:col-span-2">
+            <img src="/images/pilates-estudio.svg" alt="Reformers alinhados em estúdio de Pilates claro" width="1125" height="750" loading="lazy" decoding="async" class="img-parallax aspect-[16/9] w-full scale-110 object-cover transition duration-700 group-hover:scale-[1.16]" />
+            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/90 to-transparent p-6 pt-16">
+              <p class="font-extrabold">Aparelhos completos</p>
+              <p class="text-sm text-white/80">Reformer, Cadillac, bola e acessórios — resistência e assistência na medida do seu corpo.</p>
+            </figcaption>
+          </figure>
+          <div class="flex flex-col justify-between rounded-[2rem] bg-gradient-to-br from-teal-vital to-navy-800 p-8">
+            <div>
+              <p class="text-sm font-bold uppercase tracking-widest text-lima">Como funciona</p>
+              <ol class="mt-5 space-y-5">
+                <li class="flex gap-4"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lima font-extrabold text-navy-950">1</span><p><strong>Avaliação</strong><br /><span class="text-sm text-white/80">Entendo sua dor, seu corpo e seu objetivo.</span></p></li>
+                <li class="flex gap-4"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lima font-extrabold text-navy-950">2</span><p><strong>Plano individual</strong><br /><span class="text-sm text-white/80">Exercícios escolhidos para você, em turma pequena.</span></p></li>
+                <li class="flex gap-4"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lima font-extrabold text-navy-950">3</span><p><strong>Evolução acompanhada</strong><br /><span class="text-sm text-white/80">Ajustes constantes conforme seu corpo responde.</span></p></li>
+              </ol>
+            </div>
+            <a href={wa('Olá, Gabriel! Quero conhecer o Pilates da Vitalité.')} target="_blank" rel="noopener" class="magnetic mt-8 inline-block rounded-full bg-verde px-6 py-3 text-center font-bold text-white transition hover:brightness-110">Quero começar</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fisioterapia / condições -->
+    <section id="servicos" class="mx-auto max-w-6xl px-5 py-24">
+      <div class="reveal max-w-2xl">
+        <p class="text-sm font-bold uppercase tracking-widest text-teal-vital">Fisioterapia baseada em evidências</p>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">O que eu trato</h2>
+        <p class="mt-3 text-navy-800/80">Avaliação completa, plano individual e acompanhamento próximo — na clínica ou no Pilates terapêutico.</p>
+      </div>
+      <div data-stagger class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {condicoes.map((c) => (
-          <article class="reveal rounded-3xl bg-white p-6 shadow-sm ring-1 ring-navy-900/5 transition hover:-translate-y-1 hover:shadow-lg">
+          <article class="tilt reveal rounded-3xl bg-white p-7 shadow-sm ring-1 ring-navy-900/5 transition hover:shadow-xl">
+            <span aria-hidden="true" class="mb-4 block h-1.5 w-10 rounded-full bg-gradient-to-r from-teal-bright to-lima"></span>
             <h3 class="font-bold text-teal-vital">{c.titulo}</h3>
             <p class="mt-2 text-sm leading-relaxed text-navy-800/85">{c.texto}</p>
           </article>
         ))}
       </div>
-      <div class="reveal mt-10 rounded-3xl bg-mint p-6 md:flex md:items-center md:justify-between">
-        <p class="font-semibold">Não sabe se o seu caso tem tratamento? A primeira avaliação dura em torno de 50 min a 1h — traga exames complementares, se tiver.</p>
-        <a href={whatsappMsg} target="_blank" rel="noopener" class="mt-4 inline-block shrink-0 rounded-full bg-navy-900 px-6 py-3 font-semibold text-white transition hover:bg-navy-800 md:ml-6 md:mt-0">Perguntar no WhatsApp</a>
+      <div class="reveal mt-10 flex flex-col items-start justify-between gap-5 rounded-[2rem] bg-mint p-8 md:flex-row md:items-center">
+        <p class="max-w-2xl font-semibold">Não sabe se o seu caso tem tratamento? A primeira avaliação dura em torno de 50 min a 1h — traga exames complementares, se tiver.</p>
+        <a href={whatsappMsg} target="_blank" rel="noopener" class="magnetic shrink-0 rounded-full bg-navy-900 px-7 py-3.5 font-bold text-white transition hover:bg-navy-800">Perguntar no WhatsApp</a>
       </div>
     </section>
 
-    <!-- Pilates -->
-    <section id="pilates" class="bg-navy-900 text-white">
-      <div class="mx-auto max-w-6xl px-5 py-20">
-        <div class="reveal">
-          <h2 class="text-3xl font-extrabold md:text-4xl">Pilates terapêutico</h2>
-          <p class="mt-3 max-w-2xl text-white/85">Turmas pequenas (até 6 alunos), aparelhos completos e acompanhamento de fisioterapeuta — não é só alongamento: é força, controle e movimento com propósito.</p>
+    <!-- Autoridade -->
+    <section id="sobre" class="relative overflow-hidden bg-gradient-to-br from-mint via-white to-mint">
+      <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 md:grid-cols-2">
+        <div class="reveal relative order-2 md:order-1">
+          <figure class="overflow-hidden rounded-[2rem] shadow-2xl">
+            <img src="/images/pilates-reformer.svg" alt="Prática de Pilates no reformer com controle e mobilidade" width="1125" height="750" loading="lazy" decoding="async" class="img-parallax aspect-[4/3] w-full scale-110 object-cover" />
+          </figure>
+          <div class="absolute -bottom-6 left-6 rounded-2xl bg-navy-950 px-5 py-3 text-white shadow-xl">
+            <p class="text-xs font-bold uppercase tracking-widest text-lima">Método</p>
+            <p class="font-extrabold">Explicar a dor com ciência</p>
+          </div>
         </div>
-        <div class="mt-10 grid gap-5 md:grid-cols-3">
-          {planosPilates.map((p) => (
-            <article class:list={['reveal rounded-3xl p-7 text-center ring-1 transition hover:-translate-y-1', p.destaque ? 'bg-teal-vital ring-teal-bright shadow-xl' : 'bg-white/5 ring-white/10']}>
-              {p.destaque && <p class="mb-2 text-xs font-bold uppercase tracking-widest text-mint">Mais escolhido</p>}
-              <h3 class="text-lg font-semibold">{p.freq}</h3>
-              <p class="mt-3 text-4xl font-extrabold">{p.valor}<span class="text-base font-medium text-white/75">/mês</span></p>
-              <a href={`${whatsapp}?text=${encodeURIComponent(`Olá, Gabriel! Quero saber do Pilates ${p.freq} (${p.valor}/mês).`)}`} target="_blank" rel="noopener" class="mt-6 inline-block rounded-full bg-verde px-6 py-3 font-semibold text-white transition hover:brightness-110">Quero esse plano</a>
-            </article>
-          ))}
-        </div>
-        <p class="reveal mt-6 text-center text-sm text-white/70">Horários de manhã, tarde e noite, de segunda a sexta. Vagas por turma limitadas.</p>
-      </div>
-    </section>
-
-    <!-- Sobre / formação -->
-    <section id="sobre" class="mx-auto max-w-6xl px-5 py-20">
-      <div class="grid items-start gap-10 md:grid-cols-2">
-        <div class="reveal">
-          <h2 class="text-3xl font-extrabold md:text-4xl">Gabriel Araujo</h2>
-          <p class="mt-4 leading-relaxed text-navy-800/90">
+        <div class="reveal order-1 md:order-2">
+          <p class="text-sm font-bold uppercase tracking-widest text-teal-vital">Quem vai te acompanhar</p>
+          <h2 class="mt-2 text-4xl font-extrabold tracking-tight">Gabriel Araujo</h2>
+          <p class="mt-5 leading-relaxed text-navy-800/90">
             Fisioterapeuta em Viana-MA, com foco em ortopedia, neuro (incluindo reabilitação
             pós-AVC), coluna e ombro, além de Pilates. Meu método é baseado em evidências:
             você entende o que tem, por que dói e qual é o caminho — sem promessas milagrosas.
           </p>
-          <p class="mt-4 text-sm font-semibold text-teal-vital">CREFITO 464695 · Vitalité Fisioterapia e Pilates</p>
-        </div>
-        <div class="reveal rounded-3xl bg-white p-7 shadow-sm ring-1 ring-navy-900/5">
-          <h3 class="font-bold">Formação</h3>
-          <ul class="mt-4 space-y-3 text-sm leading-relaxed text-navy-800/90">
+          <p class="mt-4 text-sm font-bold text-teal-vital">CREFITO 464695 · Vitalité Fisioterapia e Pilates · @dr.garaujo</p>
+          <ul data-stagger class="mt-7 space-y-3 text-sm leading-relaxed text-navy-800/90">
             {formacao.map((f) => (
-              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-verde" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>{f}</span></li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-verde" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>{f}</span></li>
             ))}
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- Contato -->
-    <section id="contato" class="hero-bg text-white">
-      <div class="mx-auto max-w-6xl px-5 py-20 text-center">
+    <!-- Planos: valor DEPOIS dos benefícios -->
+    <section id="planos" class="relative overflow-hidden bg-navy-900 text-white">
+      <div data-parallax="10" aria-hidden="true" class="pointer-events-none absolute left-1/2 top-0 h-80 w-[42rem] -translate-x-1/2 rounded-full bg-teal-bright/20 blur-3xl"></div>
+      <div class="relative mx-auto max-w-6xl px-5 py-24">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="text-sm font-bold uppercase tracking-widest text-lima">Agora sim, os planos</p>
+          <h2 class="mt-3 text-4xl font-extrabold tracking-tight">Pilates com acompanhamento de fisioterapeuta</h2>
+          <p class="mt-4 text-white/80">Turmas pequenas (até 6 alunos), aparelhos completos e horários de manhã, tarde e noite. Escolha o seu ritmo:</p>
+        </div>
+        <div data-stagger class="mt-12 grid items-stretch gap-6 md:grid-cols-3">
+          {planosPilates.map((p) => (
+            <article class:list={['tilt reveal relative flex flex-col rounded-[2rem] p-8 text-center ring-1 transition', p.destaque ? 'bg-gradient-to-b from-teal-vital to-navy-800 ring-teal-bright shadow-2xl shadow-teal-vital/40 md:-my-4 md:py-12' : 'bg-white/5 ring-white/10']}>
+              {p.destaque && <p class="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-lima px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-navy-950 shadow-lg">Mais escolhido</p>}
+              <h3 class="text-lg font-bold">{p.freq}</h3>
+              <p class="mt-2 text-sm text-white/70">{p.nota}</p>
+              <p class="mt-6 text-5xl font-extrabold tracking-tight">{p.valor}<span class="text-base font-medium text-white/70">/mês</span></p>
+              <ul class="mx-auto mt-6 space-y-2 text-left text-sm text-white/85">
+                <li>✓ Turma pequena, olhar individual</li>
+                <li>✓ Aparelhos completos</li>
+                <li>✓ Acompanhamento de fisioterapeuta</li>
+              </ul>
+              <a href={wa(`Olá, Gabriel! Quero saber do Pilates ${p.freq} (${p.valor}/mês).`)} target="_blank" rel="noopener" class="magnetic mt-8 inline-block rounded-full bg-verde px-6 py-3.5 font-bold text-white transition hover:brightness-110">Quero esse plano</a>
+            </article>
+          ))}
+        </div>
+        <p class="reveal mt-10 text-center text-sm text-white/70">Vagas por turma limitadas. Fisioterapia e avaliação: valores pelo WhatsApp, conforme o seu caso.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="mx-auto max-w-4xl px-5 py-24">
+      <div class="reveal text-center">
+        <p class="text-sm font-bold uppercase tracking-widest text-teal-vital">Antes de começar</p>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">Perguntas frequentes</h2>
+      </div>
+      <div data-stagger class="mt-10 space-y-4">
+        {faq.map((f) => (
+          <details class="faq group rounded-3xl bg-white p-6 shadow-sm ring-1 ring-navy-900/5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold marker:hidden">
+              {f.q}
+              <span aria-hidden="true" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-mint text-teal-vital transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 leading-relaxed text-navy-800/85">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- Contato / fechamento -->
+    <section id="contato" class="hero-bg relative overflow-hidden text-white">
+      <div data-parallax="-12" aria-hidden="true" class="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-lima/15 blur-3xl"></div>
+      <div class="relative mx-auto max-w-6xl px-5 py-24 text-center">
         <div class="reveal">
-          <h2 class="text-3xl font-extrabold md:text-4xl">Pronto para se mover sem dor?</h2>
-          <p class="mx-auto mt-4 max-w-xl text-white/85">Agende sua avaliação online ou chame no WhatsApp. Atendimento na Vitalité, no coração de Viana-MA.</p>
-          <div class="mt-8 flex flex-wrap justify-center gap-3">
-            <a href={calendly} target="_blank" rel="noopener" class="rounded-full bg-verde px-7 py-3 font-semibold text-white transition hover:brightness-110">Agendar avaliação</a>
-            <a href={whatsappMsg} target="_blank" rel="noopener" class="rounded-full border border-white/40 px-7 py-3 font-semibold transition hover:bg-white/10">WhatsApp (98) 98827-3260</a>
+          <h2 class="mx-auto max-w-2xl text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">Pronto para se mover <span class="grad-text">sem dor?</span></h2>
+          <p class="mx-auto mt-5 max-w-xl text-lg text-white/85">Agende sua avaliação online ou chame no WhatsApp. Atendimento na Vitalité, em Viana-MA.</p>
+          <div class="mt-9 flex flex-wrap justify-center gap-3">
+            <a href={calendly} target="_blank" rel="noopener" class="magnetic rounded-full bg-verde px-8 py-4 font-bold text-white shadow-lg shadow-verde/30 transition hover:brightness-110">Agendar avaliação</a>
+            <a href={whatsappMsg} target="_blank" rel="noopener" class="magnetic rounded-full border border-white/40 px-8 py-4 font-semibold transition hover:bg-white/10">WhatsApp (98) 98827-3260</a>
           </div>
-          <div class="mx-auto mt-12 grid max-w-3xl gap-4 text-left text-sm sm:grid-cols-3">
-            <div class="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
-              <p class="font-bold text-teal-bright">Endereço</p>
-              <p class="mt-1 text-white/85">Vitalité Fisioterapia e Pilates<br />R. Dois de Novembro, 195<br />Viana-MA</p>
+          <div data-stagger class="mx-auto mt-14 grid max-w-3xl gap-4 text-left text-sm sm:grid-cols-3">
+            <div class="rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 backdrop-blur-sm">
+              <p class="font-bold text-lima">Endereço</p>
+              <p class="mt-2 text-white/85">Vitalité Fisioterapia e Pilates<br />R. Dois de Novembro, 195<br />Viana-MA</p>
             </div>
-            <div class="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
-              <p class="font-bold text-teal-bright">Horários</p>
-              <p class="mt-1 text-white/85">Segunda a sexta: 6:30 às 20h<br />Sábado: 8h às 12h</p>
+            <div class="rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 backdrop-blur-sm">
+              <p class="font-bold text-lima">Horários</p>
+              <p class="mt-2 text-white/85">Segunda a sexta: 6:30 às 20h<br />Sábado: 8h às 12h</p>
             </div>
-            <div class="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
-              <p class="font-bold text-teal-bright">Instagram</p>
-              <p class="mt-1 text-white/85"><a class="underline decoration-teal-bright underline-offset-4" href={instagram} target="_blank" rel="noopener">@dr.garaujo</a><br />Conteúdo sobre dor e movimento</p>
+            <div class="rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 backdrop-blur-sm">
+              <p class="font-bold text-lima">Instagram</p>
+              <p class="mt-2 text-white/85"><a class="underline decoration-teal-bright underline-offset-4" href={instagram} target="_blank" rel="noopener">@dr.garaujo</a><br />Conteúdo sobre dor e movimento</p>
             </div>
           </div>
+          <p class="mt-10 text-xs text-white/50">Imagens de Pilates: Pexels (Ahmet Kurt, Gustavo Fring e Lê Đức) — fotos ilustrativas do método.</p>
         </div>
       </div>
-      <footer class="border-t border-white/10 py-6 text-center text-sm text-white/65">
+      <footer class="relative border-t border-white/10 py-6 text-center text-sm text-white/65">
         Gabriel Araujo · CREFITO 464695 · Vitalité Fisioterapia e Pilates — Viana-MA
       </footer>
     </section>
-
     </main>
-    <!-- WhatsApp flutuante -->
+
     <a href={whatsappMsg} target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"
        class="whatsapp-pulse fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-verde text-2xl text-white shadow-xl transition hover:scale-105">
       <svg viewBox="0 0 24 24" class="h-7 w-7 fill-current" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg>
     </a>
 
     <script>
-      const io = new IntersectionObserver(
-        (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('is-visible')),
-        { threshold: 0.12 }
-      );
-      document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => io.observe(el));
+      import '../scripts/fluid.js';
     </script>
   </body>
 </html>

@@ -8,6 +8,7 @@
   --color-teal-bright: #2dd4bf;
   --color-mint: #d9f6ef;
   --color-verde: #22c55e;
+  --color-lima: #a3e635;
   --font-sans: "Inter", ui-sans-system, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -22,16 +23,36 @@ body {
   overflow-x: hidden;
 }
 
-/* Entrada suave das seções ao rolar (transições fluidas) */
-.reveal {
-  opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+/* Sem JS (ou com movimento reduzido) tudo aparece normalmente.
+   Com JS, o GSAP conduz os reveals — nada fica escondido esperando. */
+.reveal { opacity: 1; }
+
+/* Hero só nasce escondido quando o script de fluidez vai animar;
+   um timer de segurança no <head> desfaz isso se o bundle falhar. */
+html.fluid .hero-anim { opacity: 0; }
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
 }
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
+.word { display: inline-block; will-change: transform; }
+
+/* Lenis (desktop): a rolagem suave é dele, não do CSS */
+html.has-lenis { scroll-behavior: auto; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+/* Header encolhe e escurece ao rolar */
+header { transition: background-color 0.4s ease, box-shadow 0.4s ease; }
+header .header-inner { transition: padding 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+header.is-scrolled { background-color: rgba(7, 26, 46, 0.92); box-shadow: 0 10px 30px rgba(7, 26, 46, 0.25); }
+header.is-scrolled .header-inner { padding-top: 0.55rem; padding-bottom: 0.55rem; }
+
+#scroll-progress {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
 }
 
 /* Fundo animado sutil do hero */
@@ -53,8 +74,9 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal, html.fluid .hero-anim { opacity: 1; transform: none; transition: none; }
   .whatsapp-pulse { animation: none; }
+  #scroll-progress { display: none; }
 }
 
 /* Acessibilidade: foco visível ao navegar por teclado */
@@ -65,3 +87,28 @@ body {
 }
 /* Âncoras não ficam escondidas atrás do header fixo */
 section[id] { scroll-margin-top: 5rem; }
+
+/* ===== Site completo: cores vibrantes + experiência ===== */
+:root { --color-lima: #a3e635; }
+.grad-text {
+  background: linear-gradient(92deg, #2dd4bf 0%, #a3e635 55%, #22c55e 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-bg {
+  background:
+    radial-gradient(60rem 32rem at 88% -10%, rgba(45,212,191,.42), transparent 60%),
+    radial-gradient(46rem 26rem at -8% 108%, rgba(163,230,53,.22), transparent 60%),
+    radial-gradient(34rem 20rem at 55% 115%, rgba(34,197,94,.18), transparent 60%),
+    linear-gradient(160deg, #071a2e 0%, #0b2239 52%, #0a3d3a 100%);
+}
+.marquee-track { animation: marquee 26s linear infinite; will-change: transform; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.tilt { transform-style: preserve-3d; will-change: transform; }
+.magnetic { will-change: transform; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq[open] { box-shadow: 0 18px 40px rgba(11,34,57,.10); }
+#hero-3d { mix-blend-mode: screen; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  #hero-3d { display: none; }
+}
