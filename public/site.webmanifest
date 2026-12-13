@@ -1,0 +1,13 @@
+{
+  "name": "Gabriel Araujo — Fisioterapia e Pilates | Vitalité",
+  "short_name": "Gabriel Araujo",
+  "description": "Fisioterapia baseada em evidências e Pilates terapêutico em Viana-MA.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#071a2e",
+  "theme_color": "#071a2e",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

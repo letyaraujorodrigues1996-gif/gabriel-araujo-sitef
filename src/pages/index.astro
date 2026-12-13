@@ -43,6 +43,11 @@ const jsonLd = {
   },
   telephone: '+55 98 98827-3260',
   openingHours: ['Mo-Fr 06:30-20:00', 'Sa 08:00-12:00'],
+  url: 'https://gabriel-araujo-site.vercel.app',
+  image: 'https://gabriel-araujo-site.vercel.app/images/gabriel-sentado-fundo-vermelho.jpg',
+  priceRange: 'R$ 170–R$ 360',
+  areaServed: { '@type': 'City', name: 'Viana' },
+  founder: { '@type': 'Person', name: 'Gabriel Araujo', jobTitle: 'Fisioterapeuta', sameAs: [instagram] },
   sameAs: [instagram],
 };
 ---
@@ -54,18 +59,33 @@ const jsonLd = {
     <title>Gabriel Araujo | Fisioterapeuta em Viana-MA — Vitalité</title>
     <meta name="description" content="Fisioterapia baseada em evidências e Pilates terapêutico em Viana-MA. Coluna, ombro, joelho e reabilitação pós-AVC. Menos dor, mais movimento." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://gabriel-araujo-site.vercel.app/" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#071a2e" />
+    <meta name="author" content="Gabriel Araujo" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Gabriel Araujo — Vitalité" />
+    <meta property="og:url" content="https://gabriel-araujo-site.vercel.app/" />
     <meta property="og:title" content="Gabriel Araujo | Fisioterapeuta em Viana-MA" />
     <meta property="og:description" content="Menos dor, mais movimento. Fisioterapia e Pilates na Vitalité, Viana-MA." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/images/gabriel-sentado-fundo-vermelho.svg" />
+    <meta property="og:image" content="https://gabriel-araujo-site.vercel.app/images/gabriel-sentado-fundo-vermelho.jpg" />
+    <meta property="og:image:alt" content="Gabriel Araujo, fisioterapeuta, sentado" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gabriel Araujo | Fisioterapeuta em Viana-MA" />
+    <meta name="twitter:description" content="Menos dor, mais movimento. Fisioterapia e Pilates na Vitalité, Viana-MA." />
+    <meta name="twitter:image" content="https://gabriel-araujo-site.vercel.app/images/gabriel-sentado-fundo-vermelho.jpg" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
+    <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-navy-900">Pular para o conteúdo</a>
     <!-- Header -->
     <header class="fixed inset-x-0 top-0 z-50 backdrop-blur-md bg-navy-950/70 text-white">
       <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
         <a href="#inicio" class="font-bold tracking-tight">Gabriel Araujo <span class="text-teal-bright">· Vitalité</span></a>
-        <nav class="hidden gap-6 text-sm md:flex">
+        <nav aria-label="Navegação principal" class="hidden gap-6 text-sm md:flex">
           <a class="hover:text-teal-bright transition" href="#servicos">Serviços</a>
           <a class="hover:text-teal-bright transition" href="#pilates">Pilates</a>
           <a class="hover:text-teal-bright transition" href="#sobre">Sobre</a>
@@ -75,6 +95,7 @@ const jsonLd = {
       </div>
     </header>
 
+    <main id="conteudo">
     <!-- Hero -->
     <section id="inicio" class="hero-bg text-white">
       <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-20 pt-32 md:grid-cols-2">
@@ -95,7 +116,7 @@ const jsonLd = {
           <img
             src="/images/gabriel-sentado-fundo-vermelho.svg"
             alt="Gabriel Araujo, fisioterapeuta, sentado"
-            width="931" height="1400" loading="eager"
+            width="931" height="1400" loading="eager" fetchpriority="high" decoding="async"
             class="aspect-[2/3] w-full rounded-3xl object-cover shadow-2xl shadow-black/40"
           />
         </div>
@@ -166,7 +187,7 @@ const jsonLd = {
           <h3 class="font-bold">Formação</h3>
           <ul class="mt-4 space-y-3 text-sm leading-relaxed text-navy-800/90">
             {formacao.map((f) => (
-              <li class="flex gap-3"><span class="mt-0.5 text-verde">✓</span><span>{f}</span></li>
+              <li class="flex gap-3"><svg class="mt-0.5 h-4 w-4 shrink-0 text-verde" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>{f}</span></li>
             ))}
           </ul>
         </div>
@@ -204,6 +225,7 @@ const jsonLd = {
       </footer>
     </section>
 
+    </main>
     <!-- WhatsApp flutuante -->
     <a href={whatsappMsg} target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"
        class="whatsapp-pulse fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-verde text-2xl text-white shadow-xl transition hover:scale-105">

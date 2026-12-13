@@ -56,3 +56,12 @@ body {
   .reveal { opacity: 1; transform: none; transition: none; }
   .whatsapp-pulse { animation: none; }
 }
+
+/* Acessibilidade: foco visível ao navegar por teclado */
+:focus-visible {
+  outline: 3px solid var(--color-teal-bright);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+/* Âncoras não ficam escondidas atrás do header fixo */
+section[id] { scroll-margin-top: 5rem; }
