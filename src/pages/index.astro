@@ -6,6 +6,7 @@ const wa = (msg) => `${whatsapp}?text=${encodeURIComponent(msg)}`;
 const whatsappMsg = wa('Olá, Gabriel! Vim pelo site e quero agendar uma avaliação.');
 const calendly = 'https://calendly.com/sr-gabriel-ara/avaliacao-de-fisioterapia';
 const instagram = 'https://www.instagram.com/dr.garaujo';
+const localizacao = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('VITALITÉ Studio de Pilates e Fisioterapia, R. Dois de Novembro, 195, Viana-MA');
 
 const beneficios = [
   { n: '01', titulo: 'Menos dor no dia a dia', texto: 'Movimento orientado pode ajudar a reduzir a dor e a rigidez — sem repouso prolongado e sem promessa milagrosa.', cor: 'text-lima' },
@@ -60,6 +61,8 @@ const jsonLd = {
     addressCountry: 'BR',
   },
   telephone: '+55 98 98827-3260',
+  geo: { '@type': 'GeoCoordinates', latitude: -3.211207, longitude: -44.999995 },
+  hasMap: localizacao,
   openingHours: ['Mo-Fr 06:30-20:00', 'Sa 08:00-12:00'],
   url: 'https://gabriel-araujo-site.vercel.app',
   image: 'https://gabriel-araujo-site.vercel.app/images/gabriel-sentado-fundo-vermelho.jpg',
@@ -375,11 +378,13 @@ const jsonLd = {
           <div class="mt-9 flex flex-wrap justify-center gap-3">
             <a href={calendly} target="_blank" rel="noopener" class="magnetic rounded-full bg-verde px-8 py-4 font-bold text-white shadow-lg shadow-verde/30 transition hover:brightness-110">Agendar avaliação</a>
             <a href={whatsappMsg} target="_blank" rel="noopener" class="magnetic rounded-full border border-white/40 px-8 py-4 font-semibold transition hover:bg-white/10">WhatsApp (98) 98827-3260</a>
+            <a href={localizacao} target="_blank" rel="noopener" class="magnetic rounded-full border border-lima/60 px-8 py-4 font-semibold text-lima transition hover:bg-lima/10">📍 Como chegar</a>
           </div>
           <div data-stagger class="mx-auto mt-14 grid max-w-3xl gap-4 text-left text-sm sm:grid-cols-3">
             <div class="rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 backdrop-blur-sm">
               <p class="font-bold text-lima">Endereço</p>
-              <p class="mt-2 text-white/85">Vitalité Fisioterapia e Pilates<br />R. Dois de Novembro, 195<br />Viana-MA</p>
+              <p class="mt-2 text-white/85"><a class="underline decoration-teal-bright underline-offset-4 transition hover:text-white" href={localizacao} target="_blank" rel="noopener">Vitalité Fisioterapia e Pilates<br />R. Dois de Novembro, 195<br />Viana-MA</a></p>
+              <p class="mt-3"><a class="font-semibold text-lima underline-offset-4 transition hover:underline" href={localizacao} target="_blank" rel="noopener">Ver localização →</a></p>
             </div>
             <div class="rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 backdrop-blur-sm">
               <p class="font-bold text-lima">Horários</p>
@@ -394,7 +399,7 @@ const jsonLd = {
         </div>
       </div>
       <footer class="relative border-t border-white/10 py-6 text-center text-sm text-white/65">
-        Gabriel Araujo · CREFITO 464695 · Vitalité Fisioterapia e Pilates — Viana-MA
+        Gabriel Araujo · CREFITO 464695 · <a class="underline decoration-teal-bright underline-offset-4 transition hover:text-white" href={localizacao} target="_blank" rel="noopener">Vitalité Fisioterapia e Pilates — R. Dois de Novembro, 195, Viana-MA</a>
       </footer>
     </section>
     </main>
