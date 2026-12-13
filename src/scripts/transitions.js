@@ -103,6 +103,9 @@ if (reduced || !root.classList.contains('js-anim')) {
     import('lenis')
       .then(({ default: Lenis }) => {
         const lenis = new Lenis({ duration: 1.12, smoothWheel: true });
+        window.__lenis = lenis;
+        if (window.__scrollTriggerUpdate)
+          lenis.on('scroll', window.__scrollTriggerUpdate);
         const raf = (time) => {
           lenis.raf(time);
           requestAnimationFrame(raf);
