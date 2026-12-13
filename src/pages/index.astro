@@ -182,7 +182,7 @@ const jsonLd = {
       </div>
       <div data-stagger class="mt-10 grid gap-6 md:grid-cols-2">
         <article class="tilt group relative overflow-hidden rounded-[2rem] shadow-xl">
-          <img src="/images/fisio-coluna.svg" alt="Paciente em exercício de reabilitação acompanhado em clínica de fisioterapia" width="1125" height="750" loading="lazy" decoding="async" class="img-parallax absolute inset-0 h-[115%] w-full object-cover" />
+          <img src="/images/fisio-coluna.svg" alt="Fisioterapeuta acompanhando paciente em exercício de reabilitação na maca" width="1500" height="1000" loading="lazy" decoding="async" class="img-parallax absolute inset-0 h-[115%] w-full object-cover" />
           <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/55 to-transparent"></div>
           <div class="relative flex h-full flex-col justify-end p-8 pt-40 text-white">
             <p class="text-sm font-bold uppercase tracking-widest text-lima">Estou com dor</p>
@@ -196,7 +196,7 @@ const jsonLd = {
           </div>
         </article>
         <article class="tilt group relative overflow-hidden rounded-[2rem] shadow-xl">
-          <img src="/images/pilates-turma.svg" alt="Turma pequena praticando Pilates em reformers" width="1123" height="750" loading="lazy" decoding="async" class="img-parallax absolute inset-0 h-[115%] w-full object-cover" />
+          <img src="/images/pilates-turma.svg" alt="Instrutora acompanhando alunas em turma pequena de Pilates nos reformers" width="1600" height="1067" loading="lazy" decoding="async" class="img-parallax absolute inset-0 h-[115%] w-full object-cover" />
           <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/55 to-transparent"></div>
           <div class="relative flex h-full flex-col justify-end p-8 pt-40 text-white">
             <p class="text-sm font-bold uppercase tracking-widest text-lima">Quero me fortalecer</p>
@@ -230,17 +230,17 @@ const jsonLd = {
         <div class="mt-14 grid items-center gap-10 lg:grid-cols-2">
           <div class="reveal relative">
             <figure class="overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-white/15">
-              <img src="/images/pilates-turma.svg" alt="Alunas em turma pequena de Pilates nos reformers" width="1123" height="750" loading="lazy" decoding="async" class="img-parallax aspect-[4/3] w-full scale-110 object-cover" />
+              <img src="/images/pilates-dois-publicos.svg" alt="Homem idoso e mulher jovem fazendo exercício de mobilidade no colchonete durante aula de Pilates" width="1600" height="1067" loading="lazy" decoding="async" class="img-parallax aspect-[4/3] w-full scale-110 object-cover" />
             </figure>
             <figure class="absolute -bottom-10 -right-2 hidden w-56 rotate-3 overflow-hidden rounded-3xl shadow-2xl ring-4 ring-navy-950 sm:block">
-              <img src="/images/pilates-bola.svg" alt="Aluna em equilíbrio no reformer com bola" width="500" height="750" loading="lazy" decoding="async" class="aspect-[3/4] w-full object-cover" />
+              <img src="/images/pilates-bola.svg" alt="Aluna em exercício avançado no Cadillac de Pilates" width="900" height="1350" loading="lazy" decoding="async" class="aspect-[3/4] w-full object-cover" />
             </figure>
             <div class="absolute -left-2 top-6 -rotate-2 rounded-2xl bg-lima px-4 py-2 text-sm font-extrabold text-navy-950 shadow-xl">Baixo impacto<br /><span class="text-xs font-bold">seguro para as articulações</span></div>
           </div>
           <div data-stagger class="grid gap-4 sm:grid-cols-2">
             {beneficios.map((b) => (
               <article class="tilt rounded-3xl bg-white/[0.06] p-6 ring-1 ring-white/10 backdrop-blur-sm transition hover:bg-white/[0.1]">
-                <p class:list={['text-sm font-extrabold tracking-widest', b.cor]}>{b.n}</p>
+                <p class={`text-sm font-extrabold tracking-widest ${b.cor}`}>{b.n}</p>
                 <h3 class="mt-2 font-bold">{b.titulo}</h3>
                 <p class="mt-2 text-sm leading-relaxed text-white/75">{b.texto}</p>
               </article>
@@ -251,19 +251,28 @@ const jsonLd = {
         <!-- Galeria / experiência -->
         <div data-stagger class="mt-24 grid gap-5 md:grid-cols-3">
           <figure class="group relative overflow-hidden rounded-[2rem] md:col-span-2">
-            <img src="/images/pilates-estudio.svg" alt="Reformers alinhados em estúdio de Pilates claro" width="1125" height="750" loading="lazy" decoding="async" class="img-parallax aspect-[16/9] w-full scale-110 object-cover transition duration-700 group-hover:scale-[1.16]" />
+            <img src="/images/pilates-estudio.svg" alt="Estúdio de Pilates com reformers e torres Cadillac" width="1920" height="1080" loading="lazy" decoding="async" class="img-parallax aspect-[16/9] w-full scale-110 object-cover transition duration-700 group-hover:scale-[1.16]" />
             <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/90 to-transparent p-6 pt-16">
               <p class="font-extrabold">Aparelhos completos</p>
-              <p class="text-sm text-white/80">Reformer, Cadillac, bola e acessórios — resistência e assistência na medida do seu corpo.</p>
+              <p class="text-sm text-white/80">Reformers com torre Cadillac e acessórios — resistência e assistência na medida do seu corpo.</p>
             </figcaption>
           </figure>
           <div class="flex flex-col justify-between rounded-[2rem] bg-gradient-to-br from-teal-vital to-navy-800 p-8">
             <div>
               <p class="text-sm font-bold uppercase tracking-widest text-lima">Como funciona</p>
               <ol class="mt-5 space-y-5">
-                <li class="flex gap-4"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lima font-extrabold text-navy-950">1</span><p><strong>Avaliação</strong><br /><span class="text-sm text-white/80">Entendo sua dor, seu corpo e seu objetivo.</span></p></li>
-                <li class="flex gap-4"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lima font-extrabold text-navy-950">2</span><p><strong>Plano individual</strong><br /><span class="text-sm text-white/80">Exercícios escolhidos para você, em turma pequena.</span></p></li>
-                <li class="flex gap-4"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lima font-extrabold text-navy-950">3</span><p><strong>Evolução acompanhada</strong><br /><span class="text-sm text-white/80">Ajustes constantes conforme seu corpo responde.</span></p></li>
+                <li class="flex gap-4">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lima font-extrabold text-navy-950">1</span>
+                  <p><strong>Avaliação</strong><br /><span class="text-sm text-white/80">Entendo sua dor, seu corpo e seu objetivo.</span></p>
+                </li>
+                <li class="flex gap-4">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lima font-extrabold text-navy-950">2</span>
+                  <p><strong>Plano individual</strong><br /><span class="text-sm text-white/80">Exercícios escolhidos para você, em turma pequena.</span></p>
+                </li>
+                <li class="flex gap-4">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lima font-extrabold text-navy-950">3</span>
+                  <p><strong>Evolução acompanhada</strong><br /><span class="text-sm text-white/80">Ajustes constantes conforme seu corpo responde.</span></p>
+                </li>
               </ol>
             </div>
             <a href={wa('Olá, Gabriel! Quero conhecer o Pilates da Vitalité.')} target="_blank" rel="noopener" class="magnetic mt-8 inline-block rounded-full bg-verde px-6 py-3 text-center font-bold text-white transition hover:brightness-110">Quero começar</a>
@@ -286,37 +295,57 @@ const jsonLd = {
           </p>
         </div>
 
-        <div class="mt-14 grid items-center gap-10 lg:grid-cols-2">
-          <div class="reveal relative">
-            <figure class="overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-navy-900/10">
-              <img src="/images/fisio-reabilitacao.svg" alt="Sessão de fisioterapia com exercício de reabilitação da perna acompanhado de perto" width="1125" height="750" loading="lazy" decoding="async" class="img-parallax aspect-[4/3] w-full scale-110 object-cover" />
+        <div class="mt-14 grid items-stretch gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+          <div class="avatar-track reveal relative mx-auto w-full max-w-[22rem] sm:max-w-md lg:max-w-none">
+            <figure class="avatar-card relative overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-navy-900/10">
+              <img src="/images/fisio-gabriel.svg" alt="Avatar de Gabriel Araujo, fisioterapeuta, tratando uma paciente na maca na Vitalité" width="872" height="1480" loading="lazy" decoding="async" class="avatar-img aspect-[109/185] w-full object-cover" />
+              <img src="/images/fisio-gabriel.svg" alt="" aria-hidden="true" width="872" height="1480" loading="lazy" decoding="async" class="avatar-head pointer-events-none absolute inset-0 h-full w-full object-cover" />
+              <img src="/images/fisio-gabriel.svg" alt="" aria-hidden="true" width="872" height="1480" loading="lazy" decoding="async" class="avatar-eyes pointer-events-none absolute inset-0 h-full w-full object-cover" />
             </figure>
-            <div class="absolute -left-2 top-6 -rotate-2 rounded-2xl bg-navy-950 px-4 py-2 text-sm font-extrabold text-white shadow-xl">Avaliação individual<br /><span class="text-xs font-bold text-lima">50 min a 1h, sem pressa</span></div>
-            <div class="absolute -bottom-6 right-4 rotate-2 rounded-2xl bg-lima px-4 py-2 text-sm font-extrabold text-navy-950 shadow-xl">Plano para o seu caso<br /><span class="text-xs font-bold">não um protocolo genérico</span></div>
+            <div data-depth="14" class="avatar-badge absolute -top-5 left-5 -rotate-2 rounded-2xl bg-navy-950 px-4 py-2 text-sm font-extrabold text-white shadow-xl">Avaliação individual<br /><span class="text-xs font-bold text-lima">50 min a 1h, sem pressa</span></div>
+            <div data-depth="10" class="avatar-badge absolute -bottom-6 right-4 rotate-2 rounded-2xl bg-lima px-4 py-2 text-sm font-extrabold text-navy-950 shadow-xl">Plano para o seu caso<br /><span class="text-xs font-bold">não um protocolo genérico</span></div>
           </div>
-          <div data-stagger class="space-y-4">
-            <article class="tilt flex gap-5 rounded-[2rem] bg-white p-7 shadow-lg ring-1 ring-navy-900/5">
-              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-teal-bright to-teal-vital text-lg font-extrabold text-white">1</span>
-              <div>
-                <h3 class="text-lg font-extrabold">Avaliação completa</h3>
-                <p class="mt-1.5 leading-relaxed text-navy-800/85">Escuto a sua história, examino movimento, força e dor. Você sai entendendo o que tem, por que dói e qual é o caminho — traga exames complementares, se tiver.</p>
+
+          <ol data-stagger class="path-steps" aria-label="Como funciona: chegou com dor, avaliação, fisioterapia direcionada e Pilates terapêutico">
+            <svg class="path-trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="trail-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#0e7c86" />
+                  <stop offset="1" stop-color="#a3e635" />
+                </linearGradient>
+              </defs>
+              <path d="M74,12.5 C74,26 26,24 26,37.5 C26,51 74,49 74,62.5 C74,76 30,74 30,87.5" fill="none" stroke="url(#trail-grad)" stroke-width="3" stroke-linecap="round" opacity="0.16" vector-effect="non-scaling-stroke" />
+              <path class="path-dots" d="M74,12.5 C74,26 26,24 26,37.5 C26,51 74,49 74,62.5 C74,76 30,74 30,87.5" fill="none" stroke="url(#trail-grad)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 9" vector-effect="non-scaling-stroke" />
+            </svg>
+            <li class="path-step" style="--x:74%">
+              <span class="step-num step-num--teal">1</span>
+              <div class="path-text">
+                <h3 class="text-base font-extrabold sm:text-lg">Chegou com dor</h3>
+                <p class="mt-1 text-sm leading-relaxed text-navy-800/80 sm:text-base">Querendo Pilates, sem saber se é a hora.</p>
               </div>
-            </article>
-            <article class="tilt flex gap-5 rounded-[2rem] bg-navy-950 p-7 text-white shadow-xl">
-              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-lima text-lg font-extrabold text-navy-950">2</span>
-              <div>
-                <h3 class="text-lg font-extrabold">Reabilitação direcionada</h3>
-                <p class="mt-1.5 leading-relaxed text-white/85">Se a dor pede cuidado específico, o tratamento é focado nela: exercício terapêutico progressivo, terapia manual e recursos da clínica, com dose e evolução ajustadas à sua resposta.</p>
+            </li>
+            <li class="path-step path-step--flip" style="--x:26%">
+              <span class="step-num step-num--navy">2</span>
+              <div class="path-text">
+                <h3 class="text-base font-extrabold sm:text-lg">Avaliação</h3>
+                <p class="mt-1 text-sm leading-relaxed text-navy-800/80 sm:text-base">Entendo a sua dor e mostro o caminho.</p>
               </div>
-            </article>
-            <article class="tilt flex gap-5 rounded-[2rem] bg-white p-7 shadow-lg ring-1 ring-navy-900/5">
-              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-lima to-verde text-lg font-extrabold text-navy-950">3</span>
-              <div>
-                <h3 class="text-lg font-extrabold">Continuidade no Pilates terapêutico</h3>
-                <p class="mt-1.5 leading-relaxed text-navy-800/85">Quando o corpo está pronto, o Pilates entra para manter força, mobilidade e confiança — para a dor não voltar a mandar na sua rotina.</p>
+            </li>
+            <li class="path-step" style="--x:74%">
+              <span class="step-num step-num--navy">3</span>
+              <div class="path-text">
+                <h3 class="text-base font-extrabold sm:text-lg">Fisioterapia direcionada</h3>
+                <p class="mt-1 text-sm leading-relaxed text-navy-800/80 sm:text-base">Tratamento focado no que limita o seu movimento.</p>
               </div>
-            </article>
-          </div>
+            </li>
+            <li class="path-step path-step--flip" style="--x:30%">
+              <span class="step-num step-num--lime">4</span>
+              <div class="path-text">
+                <h3 class="text-base font-extrabold sm:text-lg">Pilates terapêutico</h3>
+                <p class="mt-1 text-sm leading-relaxed text-navy-800/80 sm:text-base">Continuidade: força, mobilidade e confiança.</p>
+              </div>
+            </li>
+          </ol>
         </div>
 
         <div class="reveal mt-16 max-w-2xl">
@@ -354,16 +383,16 @@ const jsonLd = {
     <!-- Autoridade -->
     <section id="sobre" class="relative overflow-hidden bg-gradient-to-br from-mint via-white to-mint">
       <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 md:grid-cols-2">
-        <div class="reveal relative order-2 md:order-1">
+        <div class="reveal relative">
           <figure class="overflow-hidden rounded-[2rem] shadow-2xl">
-            <img src="/images/pilates-reformer.svg" alt="Prática de Pilates no reformer com controle e mobilidade" width="1125" height="750" loading="lazy" decoding="async" class="img-parallax aspect-[4/3] w-full scale-110 object-cover" />
+            <img src="/images/avatar-jaleco.svg" alt="Avatar de Gabriel Araujo de jaleco branco, acenando e chamando você para entrar na Vitalité" width="800" height="1600" loading="lazy" decoding="async" class="aspect-[3/4] w-full object-cover" style="object-position:50% 22%" />
           </figure>
           <div class="absolute -bottom-6 left-6 rounded-2xl bg-navy-950 px-5 py-3 text-white shadow-xl">
             <p class="text-xs font-bold uppercase tracking-widest text-lima">Método</p>
             <p class="font-extrabold">Explicar a dor com ciência</p>
           </div>
         </div>
-        <div class="reveal order-1 md:order-2">
+        <div class="reveal">
           <p class="text-sm font-bold uppercase tracking-widest text-teal-vital">Quem vai te acompanhar</p>
           <h2 class="mt-2 text-4xl font-extrabold tracking-tight">Gabriel Araujo</h2>
           <p class="mt-5 leading-relaxed text-navy-800/90">
@@ -456,7 +485,7 @@ const jsonLd = {
               <p class="mt-2 text-white/85"><a class="underline decoration-teal-bright underline-offset-4" href={instagram} target="_blank" rel="noopener">@dr.garaujo</a><br />Conteúdo sobre dor e movimento</p>
             </div>
           </div>
-          <p class="mt-10 text-xs text-white/50">Imagens de Pilates e fisioterapia: Pexels (Ahmet Kurt, Gustavo Fring, Lê Đức e Funkcinės Terapijos Centras) — fotos ilustrativas do método.</p>
+          <p class="mt-10 text-xs text-white/50">Fotografias de Pilates e fisioterapia: Pexels (banco de imagens livre) — imagens ilustrativas do método.</p>
         </div>
       </div>
       <footer class="relative border-t border-white/10 py-6 text-center text-sm text-white/65">
