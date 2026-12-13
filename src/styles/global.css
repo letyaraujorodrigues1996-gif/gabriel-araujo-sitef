@@ -518,3 +518,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #a3
   #inicio .hero-ctas{margin-top:1.5rem}
   #inicio .hero-photo img{aspect-ratio:4/4.35}
 }
+
+/* ===== Site 3 mobile: escorregar pro lado (como a galeria do cap. 04) =====
+   Pedido do Gabriel: mesmo deslize lateral em "O que eu trato" (cap. 02)
+   e em "O que muda no seu corpo" (benefícios do Pilates). Só celular;
+   desktop segue em grade. */
+@media (max-width:767px){
+  #fisioterapia .condicoes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;padding-bottom:.5rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #fisioterapia .condicoes::-webkit-scrollbar{display:none}
+  #fisioterapia .condicoes .condicao-card{min-width:78%;scroll-snap-align:start}
+  .beneficios{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;padding-bottom:.5rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .beneficios::-webkit-scrollbar{display:none}
+  .beneficio-card{min-width:78%;scroll-snap-align:start}
+}
