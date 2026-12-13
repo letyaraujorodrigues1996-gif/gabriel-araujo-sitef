@@ -531,3 +531,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #a3
   .beneficios::-webkit-scrollbar{display:none}
   .beneficio-card{min-width:78%;scroll-snap-align:start}
 }
+
+/* Seta intuitiva de arrastar (só celular, onde desliza pro lado) */
+.arrasta-hint{display:none}
+@media (max-width:767px){
+  .arrasta-hint{display:flex;align-items:center;justify-content:flex-end;gap:.45rem;margin-top:2.2rem;font-size:.85rem;font-weight:800;letter-spacing:.02em;color:#0e7c86}
+  #fisioterapia .condicoes,.beneficios{margin-top:.7rem}
+  .arrasta-seta{display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:999px;background:#0e7c86;color:#fff;font-size:1.05rem;line-height:1;animation:arrasta 1.4s ease-in-out infinite}
+}
+@keyframes arrasta{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.arrasta-seta{animation:none}}

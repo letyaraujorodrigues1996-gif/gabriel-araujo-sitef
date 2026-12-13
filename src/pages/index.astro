@@ -192,6 +192,7 @@ const faq = [
         </div>
       </div>
     </div>
+    <p class="arrasta-hint" aria-hidden="true"><span>Arraste para o lado</span><span class="arrasta-seta">→</span></p>
     <div data-stagger class="condicoes mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {condicoes.map(([n,t,d,img,alt,frase]) => (
         <article data-tilt class="condicao-card group relative overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-navy-900/5">
@@ -260,15 +261,11 @@ const faq = [
         <p class="reveal mt-5 max-w-md text-lg leading-relaxed text-navy-800/80">Turmas pequenas, aparelhos completos e olhar de fisioterapeuta. Força, mobilidade e postura — no seu ritmo, com baixo impacto.</p>
       </div>
       <figure class="img-reveal reveal relative overflow-hidden rounded-[2rem] shadow-xl ring-1 ring-navy-950/10">
-        <img data-parallax="10" src="/images/pilates-estudio.svg" alt="Estúdio de Pilates da Vitalité com reformers" width="1920" height="1080" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover"/><figcaption class="img-caption">Turmas pequenas · aparelhos completos</figcaption>
+        <img data-parallax="10" src="/images/pilates-estudio.svg" alt="Estúdio de Pilates da Vitalité com reformers" width="1920" height="1080" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover"/><figcaption class="img-caption">Turma pequena · para todas as idades · aparelhos completos · controle e equilíbrio</figcaption>
       </figure>
     </div>
-    <div class="galeria reveal mt-10" aria-label="Galeria do Pilates na Vitalité">
-      <figure class="galeria-item"><img src="/images/pilates-turma.svg" alt="Turma pequena de Pilates nos aparelhos" width="1600" height="1067" loading="lazy" decoding="async"/><figcaption>Turmas pequenas</figcaption></figure>
-      <figure class="galeria-item"><img src="/images/pilates-dois-publicos.svg" alt="Aluno jovem e aluno idoso treinando juntos" width="1600" height="1067" loading="lazy" decoding="async"/><figcaption>Para todas as idades</figcaption></figure>
-      <figure class="galeria-item"><img src="/images/pilates-bola.svg" alt="Exercício de Pilates com bola suíça" width="1600" height="1067" loading="lazy" decoding="async"/><figcaption>Controle e equilíbrio</figcaption></figure>
-    </div>
     <h3 class="reveal mt-16 text-3xl font-black tracking-tight md:text-4xl">O que muda <span class="text-teal-vital">no seu corpo</span></h3>
+    <p class="arrasta-hint" aria-hidden="true"><span>Arraste para o lado</span><span class="arrasta-seta">→</span></p>
     <div data-stagger class="beneficios mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-3 md:overflow-visible md:pb-0">
       {beneficiosPilates.map(([n,t,d,img,alt,frase]) => (
         <article data-tilt class="beneficio-card condicao-card min-w-[78%] snap-start overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-navy-900/5 sm:min-w-[46%] md:min-w-0">
