@@ -541,3 +541,27 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #a3
 }
 @keyframes arrasta{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
 @media (prefers-reduced-motion:reduce){.arrasta-seta{animation:none}}
+
+/* ===== Auditoria web-design-guidelines (Vercel) 13/12/2026 =====
+   Correções estreitas, sem reorganizar o aprovado: contraste AA em texto
+   pequeno, alvos de toque, áreas seguras, toque sem atraso e menos
+   will-change permanente (memória em celular fraco). */
+:root{--font-sans:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html{-webkit-tap-highlight-color:rgba(163,230,53,.35)}
+a,button,summary{touch-action:manipulation}
+.site-header{padding-top:env(safe-area-inset-top)}
+.header-inner>a,.nav-link{display:inline-flex;align-items:center;min-height:44px}
+.nav-link{padding-top:.35rem;padding-bottom:.35rem}
+.whatsapp-pulse{bottom:calc(1.25rem + env(safe-area-inset-bottom));right:calc(1.25rem + env(safe-area-inset-right))}
+#inicio .btn.bg-verde{color:#071a2e} /* branco/verde era 2,28:1; navy/verde 7,7:1 */
+.text-white\/45{color:rgb(255 255 255/.62)}
+.text-white\/50{color:rgb(255 255 255/.65)}
+.text-navy-800\/60{color:rgb(18 49 79/.78)}
+.text-navy-800\/65{color:rgb(18 49 79/.82)}
+.plano-card .text-5xl{font-variant-numeric:tabular-nums}
+.condicoes,.beneficios{overscroll-behavior-inline:contain}
+.btn,[data-tilt]{will-change:auto}
+.avatar-pos{object-position:50% 18%}
+@media(hover:hover){.marquee:hover .marquee-track{animation-play-state:paused}}
+@media(max-width:767px){.whatsapp-pulse{bottom:calc(1rem + env(safe-area-inset-bottom));right:calc(1rem + env(safe-area-inset-right))}}
+.marquee .marquee-track span{color:rgba(7,26,46,.82)}
