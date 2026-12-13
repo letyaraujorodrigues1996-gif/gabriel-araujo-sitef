@@ -1,5 +1,4 @@
 @import "tailwindcss";
-
 @theme {
   --color-navy-950: #071a2e;
   --color-navy-900: #0b2239;
@@ -11,131 +10,388 @@
   --color-lima: #a3e635;
   --font-sans: "Inter", ui-sans-system, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
+/* ===== Design system Vitalité (tokens) =====
+   Cor com função: navy = confiança/autoridade · teal = ciência/cuidado ·
+   lima = movimento/benefício · verde = ação (CTA) · vermelho só na foto. */
+:root {
+  --ds-radius-card: 1.75rem; --ds-radius-pill: 999px;
+  --ds-shadow-card: 0 18px 40px rgba(7,26,46,.12);
+  --ds-shadow-cta: 0 14px 28px rgba(34,197,94,.35);
+  --ds-space-section: clamp(5rem, 10vw, 7rem);
+  --ds-text-eyebrow: .72rem; --ds-tracking-eyebrow: .25em;
+  --ds-ring: 0 0 0 1px rgba(11,34,57,.07);
+}
+/* Componentes */
+.eyebrow { font-size:var(--ds-text-eyebrow); font-weight:800; text-transform:uppercase;
+  letter-spacing:var(--ds-tracking-eyebrow); }
+.badge { display:inline-flex; align-items:center; gap:.45rem; border-radius:var(--ds-radius-pill);
+  border:1px solid rgba(163,230,53,.45); background:rgba(163,230,53,.1); color:#d9f99d;
+  padding:.42rem .95rem; font-size:.8rem; font-weight:700; letter-spacing:.02em; }
+.beneficio-card, .plano-card, .contato-card { border-radius:var(--ds-radius-card); }
+.beneficio-card { box-shadow:var(--ds-ring); }
+.btn { box-shadow:0 12px 26px rgba(7,26,46,.2); }
+.btn-ghost { box-shadow:none; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); background: #f6fbfb; color: #0b2239; overflow-x: hidden; }
+section[id] { scroll-margin-top: 4.5rem; }
+:focus-visible { outline: 3px solid var(--color-teal-bright); outline-offset: 3px; }
+.faq summary::-webkit-details-marker, details summary::-webkit-details-marker { display: none; }
+@keyframes pulse-ring { 0%{box-shadow:0 0 0 0 rgba(34,197,94,.45)} 70%{box-shadow:0 0 0 16px rgba(34,197,94,0)} 100%{box-shadow:0 0 0 0 rgba(34,197,94,0)} }
+.whatsapp-pulse { animation: pulse-ring 2.4s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { html{scroll-behavior:auto} .whatsapp-pulse{animation:none} }
 
-html {
-  scroll-behavior: smooth;
+/* ===== Transições premium (proposta Tom Melo) =====
+   Estado inicial escondido só com .js-anim (JS ativo e sem reduced-motion);
+   sem JS o conteúdo aparece inteiro. Só transform/opacity/clip-path. */
+:root { --ease-out: cubic-bezier(.22,1,.36,1); --ease-soft: cubic-bezier(.33,1,.68,1); }
+#scroll-progress { position:fixed; inset:0 auto auto 0; height:3px; width:100%; z-index:60;
+  background:linear-gradient(90deg,var(--color-teal-bright),var(--color-lima));
+  transform:scaleX(0); transform-origin:0 50%; pointer-events:none; }
+.site-header { transition:background-color .45s var(--ease-soft), box-shadow .45s var(--ease-soft); }
+.header-inner { transition:padding .45s var(--ease-soft); }
+.site-header.is-scrolled { background:rgba(7,26,46,.96); box-shadow:0 12px 32px rgba(7,26,46,.28); }
+.site-header.is-scrolled .header-inner { padding-top:.45rem; padding-bottom:.45rem; }
+.nav-link { position:relative; transition:color .3s; padding-bottom:2px; }
+.nav-link::after { content:""; position:absolute; left:0; bottom:-2px; height:2px; width:100%;
+  background:var(--color-lima); transform:scaleX(0); transform-origin:100% 50%;
+  transition:transform .45s var(--ease-out); }
+.nav-link:hover { color:var(--color-lima); }
+.nav-link:hover::after { transform:scaleX(1); transform-origin:0 50%; }
+
+/* Botões: hover que levanta, tap que responde */
+.btn { transition:transform .35s var(--ease-out), filter .35s, background-color .35s, box-shadow .35s; will-change:transform; }
+.btn:hover { transform:translateY(-2px); filter:brightness(1.08); box-shadow:0 14px 28px rgba(7,26,46,.22); }
+.btn:active { transform:translateY(0) scale(.97); transition-duration:.12s; }
+.btn-ghost:hover { background:rgba(255,255,255,.1); }
+.btn-arrow { position:relative; }
+
+/* Hero */
+.word-mask { display:inline-block; overflow:hidden; vertical-align:top;
+  padding-bottom:.13em; margin-bottom:-.13em; }
+.word { display:inline-block; }
+.js-anim .hero-title .word { transform:translateY(115%); }
+.js-anim.hero-in .hero-title .word { transform:translateY(0);
+  transition:transform .95s var(--ease-out); transition-delay:var(--d,0s); }
+.js-anim .hero-eyebrow, .js-anim .hero-sub, .js-anim .hero-ctas > *,
+.js-anim .hero-strip > * { opacity:0; transform:translateY(22px); }
+.js-anim.hero-in .hero-eyebrow { opacity:1; transform:none; transition:opacity .7s var(--ease-soft), transform .7s var(--ease-out); }
+.js-anim.hero-in .hero-sub { opacity:1; transform:none; transition:opacity .8s .42s var(--ease-soft), transform .8s .42s var(--ease-out); }
+.js-anim.hero-in .hero-ctas > * { opacity:1; transform:none; transition:opacity .7s .55s var(--ease-soft), transform .7s .55s var(--ease-out), filter .35s, background-color .35s, box-shadow .35s; }
+.js-anim.hero-in .hero-ctas > *:nth-child(2) { transition-delay:.63s,.63s,0s,0s,0s; }
+.js-anim.hero-in .hero-strip > * { opacity:1; transform:none;
+  transition:opacity .7s var(--ease-soft), transform .7s var(--ease-out); transition-delay:var(--d,0s); }
+.js-anim .hero-photo { opacity:0; transform:translateY(40px) scale(.975); }
+.js-anim.hero-in .hero-photo { opacity:1; transform:none;
+  transition:opacity 1s .28s var(--ease-soft), transform 1.05s .28s var(--ease-out); }
+
+/* Reveal por seção + cascatas */
+.js-anim .reveal, .js-anim .stagger-item { opacity:0; transform:translateY(34px); }
+.js-anim .reveal.is-visible, .js-anim [data-stagger].is-visible .stagger-item {
+  opacity:1; transform:none;
+  transition:opacity .85s var(--ease-soft), transform .9s var(--ease-out);
+  transition-delay:var(--d,0s); }
+
+/* Imagens: cortina que abre + parallax interno leve */
+.img-reveal img { transform:scale(1.14) translateY(var(--py,0px)); }
+.js-anim .img-reveal { clip-path:inset(6% 4% 6% 4% round 2rem); }
+.js-anim .img-reveal.is-visible, .js-anim.hero-in .hero-photo {
+  clip-path:inset(0 0 0 0 round 2rem);
+  transition:clip-path 1.1s var(--ease-out), opacity 1s var(--ease-soft), transform 1.05s var(--ease-out); }
+.js-anim .img-reveal.is-visible img { transition:transform 1.2s var(--ease-out); }
+
+/* Antes × hoje: entram um de cada lado */
+.js-anim .card-antes { opacity:0; transform:translateX(-44px); }
+.js-anim .card-hoje { opacity:0; transform:translateX(44px); }
+.js-anim .antes-hoje.is-visible .card-antes,
+.js-anim .antes-hoje.is-visible .card-hoje { opacity:1; transform:none;
+  transition:opacity .9s var(--ease-soft), transform .95s var(--ease-out); }
+.js-anim .antes-hoje.is-visible .card-hoje { transition-delay:.14s; }
+.card-antes, .card-hoje { transition:transform .5s var(--ease-out), box-shadow .5s var(--ease-soft); }
+@media (hover:hover) {
+  .card-antes:hover, .card-hoje:hover { transform:translateY(-5px); box-shadow:0 24px 44px rgba(7,26,46,.18); }
 }
 
-body {
-  font-family: var(--font-sans);
-  background: #f6fbfb;
-  color: #0b2239;
-  overflow-x: hidden;
+/* Lista numerada de condições */
+.condicao-row { padding-left:.75rem; padding-right:.75rem; margin-left:-.75rem; margin-right:-.75rem;
+  border-radius:1rem; transition:background-color .4s var(--ease-soft), transform .45s var(--ease-out); }
+.condicao-row > p:first-child { transition:color .35s, transform .45s var(--ease-out); }
+@media (hover:hover) {
+  .condicao-row:hover { background:#eefaf6; transform:translateX(6px); }
+  .condicao-row:hover > p:first-child { color:#0b2239; transform:translateX(2px); }
 }
 
-/* Sem JS (ou com movimento reduzido) tudo aparece normalmente.
-   Com JS, o GSAP conduz os reveals — nada fica escondido esperando. */
-.reveal { opacity: 1; }
+/* Processo: linha superior que desenha + número que acende */
+.processo-step { position:relative; }
+.processo-step::before { content:""; position:absolute; top:-2px; left:0; height:2px; width:100%;
+  background:var(--color-lima); transform:scaleX(0); transform-origin:0 50%;
+  transition:transform 1s var(--ease-out); transition-delay:var(--d,0s); }
+.js-anim [data-stagger].is-visible .processo-step::before { transform:scaleX(1); }
+.processo-step > p:first-child { transition:color .8s var(--ease-soft); transition-delay:var(--d,0s); }
+.js-anim [data-stagger].is-visible .processo-step > p:first-child { color:rgba(163,230,53,.4); }
 
-/* Hero só nasce escondido quando o script de fluidez vai animar;
-   um timer de segurança no <head> desfaz isso se o bundle falhar. */
-html.fluid .hero-anim { opacity: 0; }
-.word-mask {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-  padding-bottom: 0.12em;
-  margin-bottom: -0.12em;
+/* Cards de plano e contato */
+.plano-card, .contato-card { transition:transform .5s var(--ease-out), box-shadow .5s var(--ease-soft), background-color .4s; }
+@media (hover:hover) {
+  .plano-card:hover { transform:translateY(-7px); box-shadow:0 26px 48px rgba(7,26,46,.2); }
+  .contato-card:hover { transform:translateY(-4px); background:rgba(255,255,255,.09); }
 }
-.word { display: inline-block; will-change: transform; }
+.plano-card:active { transform:scale(.985); }
 
-/* Lenis (desktop): a rolagem suave é dele, não do CSS */
-html.has-lenis { scroll-behavior: auto; }
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
+/* FAQ: abertura suave do texto */
+details > p { animation:faq-in .5s var(--ease-out); }
+@keyframes faq-in { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
+details summary { transition:color .3s; }
+details summary:hover { color:var(--color-teal-vital); }
 
-/* Header encolhe e escurece ao rolar */
-header { transition: background-color 0.4s ease, box-shadow 0.4s ease; }
-header .header-inner { transition: padding 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
-header.is-scrolled { background-color: rgba(7, 26, 46, 0.92); box-shadow: 0 10px 30px rgba(7, 26, 46, 0.25); }
-header.is-scrolled .header-inner { padding-top: 0.55rem; padding-bottom: 0.55rem; }
-
-#scroll-progress {
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-}
-
-/* Fundo animado sutil do hero */
-.hero-bg {
-  background:
-    radial-gradient(60rem 30rem at 85% -10%, rgba(45, 212, 191, 0.35), transparent 60%),
-    radial-gradient(50rem 26rem at -10% 110%, rgba(34, 197, 94, 0.22), transparent 60%),
-    linear-gradient(160deg, #071a2e 0%, #0b2239 55%, #0e3a4a 100%);
+/* Celular: deslocamentos menores, nada pesado */
+@media (max-width:767px) {
+  .js-anim .reveal, .js-anim .stagger-item { transform:translateY(22px); }
+  .js-anim .card-antes { transform:translateY(28px); }
+  .js-anim .card-hoje { transform:translateY(28px); }
+  .js-anim .img-reveal { clip-path:inset(4% 3% 4% 3% round 2rem); }
 }
 
-@keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45); }
-  70% { box-shadow: 0 0 0 16px rgba(34, 197, 94, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
-}
-.whatsapp-pulse {
-  animation: pulse-ring 2.4s ease-out infinite;
-}
+/* Elemento 3D: articulação com órbitas (processo). Fallback CSS estático
+   aparece sem WebGL / com reduced-motion; canvas assume quando o 3D vive. */
+.joint3d { position:relative; width:190px; height:190px; }
+@media (min-width:768px) { .joint3d { width:250px; height:250px; } }
+.joint3d canvas { position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity 1.1s var(--ease-soft); }
+.joint3d.is-live canvas { opacity:1; }
+.joint3d-fallback { position:absolute; inset:0; transition:opacity .8s var(--ease-soft); }
+.joint3d.is-live .joint3d-fallback { opacity:0; }
+.joint3d-fallback::before { content:""; position:absolute; left:50%; top:50%; width:38%; height:38%;
+  transform:translate(-50%,-50%); border-radius:50%;
+  background:radial-gradient(circle at 32% 28%, #5eead4, #0e7c86 55%, #06333a);
+  box-shadow:0 0 44px rgba(45,212,191,.45); }
+.joint3d-fallback::after { content:""; position:absolute; inset:9%; border-radius:50%;
+  border:2px solid rgba(163,230,53,.75); transform:rotateX(68deg) rotateZ(-14deg); }
 
+/* ===== Dinâmicas (inspiração Tom Melo, adaptado p/ saúde) ===== */
+/* Faixa rolante sob o hero */
+.marquee { overflow:hidden; white-space:nowrap; }
+.marquee-track { display:inline-flex; animation:marquee 26s linear infinite; will-change:transform; }
+.marquee-track span { font-weight:900; letter-spacing:.14em; text-transform:uppercase;
+  font-size:.85rem; color:rgba(255,255,255,.55); }
+@keyframes marquee { to { transform:translateX(-50%); } }
+
+/* Palavra gigante vazada de fundo, anda com a rolagem */
+.big-word { position:absolute; top:1.2rem; left:0; z-index:0; pointer-events:none;
+  font-size:clamp(5.5rem,17vw,15rem); font-weight:900; letter-spacing:-.02em; line-height:1;
+  color:transparent; -webkit-text-stroke:2px rgba(14,124,134,.13); white-space:nowrap;
+  transform:translateX(-6%); will-change:transform; }
+.big-word-light { -webkit-text-stroke:2px rgba(14,124,134,.16); }
+
+/* Brilho que varre o botão no hover */
+.btn { position:relative; overflow:hidden; }
+.btn::after { content:""; position:absolute; inset:0;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);
+  transform:translateX(-120%); transition:transform .7s var(--ease-out); pointer-events:none; }
+.btn:hover::after { transform:translateX(120%); }
+
+/* Cards com tilt: transição curta p/ acompanhar o ponteiro sem tremer */
+[data-tilt] { transition:transform .35s var(--ease-out), box-shadow .45s var(--ease-soft); will-change:transform; }
+.beneficio-card { transition:transform .35s var(--ease-out), box-shadow .45s var(--ease-soft); }
+@media (hover:hover) {
+  .beneficio-card:hover { box-shadow:0 22px 42px rgba(7,26,46,.16); }
+}
+.plano-card:hover, .beneficio-card:hover, .condicao-row:hover, .contato-card:hover { transition-delay:0s; }
+/* Qualificador interativo (simulador do Tom, adaptado p/ saúde) */
+.chip { border-radius:999px; border:1px solid rgba(255,255,255,.35); padding:.55rem 1.05rem;
+  font-weight:700; font-size:.9rem; color:#fff; cursor:pointer;
+  transition:background-color .3s, color .3s, border-color .3s, transform .3s var(--ease-out); }
+.chip:hover { border-color:var(--color-lima); transform:translateY(-1px); }
+.chip.is-on { background:var(--color-lima); border-color:var(--color-lima); color:var(--color-navy-950); }
+.beneficios { scrollbar-width:none; }
+.beneficios::-webkit-scrollbar { display:none; }
+
+/* Reveal com leve desfoque que foca (sensação de câmera) */
+.js-anim .reveal, .js-anim .stagger-item { filter:blur(6px); }
+.js-anim .reveal.is-visible, .js-anim [data-stagger].is-visible .stagger-item {
+  filter:blur(0);
+  transition:opacity .85s var(--ease-soft), transform .9s var(--ease-out), filter .8s var(--ease-soft);
+  transition-delay:var(--d,0s); }
+
+/* ===== Cores conectadas: camadas da outra versão devolvidas =====
+   Mesma paleta; o que faltava era dosagem: gradiente, brilho e halo. */
+.hero-bg { background:
+  radial-gradient(60rem 32rem at 88% -10%, rgba(45,212,191,.42), transparent 60%),
+  radial-gradient(46rem 26rem at -8% 108%, rgba(163,230,53,.22), transparent 60%),
+  radial-gradient(34rem 20rem at 55% 115%, rgba(34,197,94,.18), transparent 60%),
+  linear-gradient(160deg,#071a2e 0%,#0b2239 52%,#0a3d3a 100%); }
+.grad-text { background:linear-gradient(92deg,#2dd4bf,#a3e635 55%,#22c55e);
+  -webkit-background-clip:text; background-clip:text; color:transparent; }
+/* palavras do hero sao inline-block animadas: gradiente precisa ir em cada palavra */
+.grad-text .word { background:linear-gradient(92deg,#2dd4bf,#a3e635 55%,#22c55e);
+  -webkit-background-clip:text; background-clip:text; color:transparent; }
+.surface-clara { background:linear-gradient(135deg,#d9f6ef,#fff 55%,#d9f6ef); }
+.plano-destaque { background:linear-gradient(180deg,#0e7c86,#12314f);
+  box-shadow:0 26px 52px rgba(14,124,134,.40); }
+.marquee-solid { background:var(--color-lima); }
+.marquee-solid .marquee-track span { color:var(--color-navy-950); }
+/* Halo girando atrás da foto: conic teal/lima/verde, GPU, sem lib */
+.hero-photo-wrap { position:relative; }
+.hero-halo { position:absolute; inset:-14% -18%; z-index:0; pointer-events:none;
+  border-radius:50%; opacity:.85;
+  background:conic-gradient(from 0deg, rgba(45,212,191,.0), rgba(45,212,191,.55),
+    rgba(163,230,53,.45), rgba(34,197,94,.0) 55%, rgba(14,124,134,.5), rgba(45,212,191,.0));
+  -webkit-mask:radial-gradient(closest-side, transparent 52%, #000 72%, transparent 96%);
+          mask:radial-gradient(closest-side, transparent 52%, #000 72%, transparent 96%);
+  animation:halo-spin 22s linear infinite; will-change:transform; }
+.hero-photo-wrap .hero-photo { position:relative; z-index:1;
+  box-shadow:0 34px 70px rgba(0,0,0,.5); }
+@keyframes halo-spin { to { transform:rotate(360deg); } }
+.btn.bg-verde { color:#071a2e; } /* contraste 7,7:1 sobre o verde */
+.beneficio-card { box-shadow:var(--ds-shadow-card); }
+.glow-teal { position:absolute; border-radius:50%; pointer-events:none;
+  background:rgba(45,212,191,.25); filter:blur(64px); }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal, html.fluid .hero-anim { opacity: 1; transform: none; transition: none; }
-  .whatsapp-pulse { animation: none; }
-  #scroll-progress { display: none; }
+  .hero-halo { animation:none !important; }
+  *, *::before, *::after { animation:none !important; transition:none !important; }
+  #scroll-progress { display:none; }
+  .img-reveal img { transform:none; }
+  .marquee-track { animation:none !important; }
 }
 
-/* Acessibilidade: foco visível ao navegar por teclado */
-:focus-visible {
-  outline: 3px solid var(--color-teal-bright);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-/* Âncoras não ficam escondidas atrás do header fixo */
-section[id] { scroll-margin-top: 5rem; }
+/* ===== Rodada IA: a11y + acabamento (ui-ux-pro-max / frontend-design) ===== */
+.skip-link{position:fixed;left:1rem;top:-4rem;z-index:100;background:var(--color-lima);color:var(--color-navy-950);font-weight:800;padding:.7rem 1.1rem;border-radius:999px;transition:top .3s var(--ease-out)}
+.skip-link:focus-visible{top:1rem}
+h1,h2,h3{text-wrap:balance} p{text-wrap:pretty}
+::selection{background:var(--color-lima);color:var(--color-navy-950)}
+.chip{min-height:44px} details summary{min-height:44px;align-items:center}
+.anim-paused{animation-play-state:paused !important}
 
-/* ===== Site completo: cores vibrantes + experiência ===== */
-:root { --color-lima: #a3e635; }
-.grad-text {
-  background: linear-gradient(92deg, #2dd4bf 0%, #a3e635 55%, #22c55e 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.hero-bg {
-  background:
-    radial-gradient(60rem 32rem at 88% -10%, rgba(45,212,191,.42), transparent 60%),
-    radial-gradient(46rem 26rem at -8% 108%, rgba(163,230,53,.22), transparent 60%),
-    radial-gradient(34rem 20rem at 55% 115%, rgba(34,197,94,.18), transparent 60%),
-    linear-gradient(160deg, #071a2e 0%, #0b2239 52%, #0a3d3a 100%);
-}
-.marquee-track { animation: marquee 26s linear infinite; will-change: transform; }
-@keyframes marquee { to { transform: translateX(-50%); } }
-.tilt { transform-style: preserve-3d; will-change: transform; }
-.magnetic { will-change: transform; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq[open] { box-shadow: 0 18px 40px rgba(11,34,57,.10); }
-#hero-3d { mix-blend-mode: screen; }
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
-  #hero-3d { display: none; }
-}
+/* Ícones autoexplicativos (Lucide, GitHub) + setas do processo */
+.icone-chip{display:inline-flex;align-items:center;justify-content:center;width:3rem;height:3rem;border-radius:1rem;background:rgba(14,124,134,.1);color:var(--color-teal-vital)}
+.icone-chip-dark{background:rgba(163,230,53,.14);color:var(--color-lima)}
+@media(min-width:768px){.processo-step:not(:last-child)::after{content:"→";position:absolute;top:1.4rem;right:-1.35rem;font-size:1.4rem;font-weight:900;color:rgba(163,230,53,.65)}}
 
-/* Caminho da fisioterapia: trilha sinuosa que vai e vem, 4 etapas ao longo dela */
-.path-steps {
-  position: relative; display: grid; grid-template-rows: repeat(4, 1fr);
-  min-height: 34rem; height: 100%;
-}
-.path-trail { position: absolute; inset: 0; width: 100%; height: 100%; }
-.path-dots { animation: trail-walk 1.6s linear infinite; }
-@keyframes trail-walk { to { stroke-dashoffset: -9.1; } }
-.path-step { position: relative; display: flex; align-items: center; }
-.path-step .step-num {
-  position: absolute; left: var(--x); top: 50%; transform: translate(-50%, -50%); z-index: 1;
-}
-.path-text { width: 58%; }
-.path-step--flip .path-text { margin-left: auto; }
-@media (prefers-reduced-motion: reduce) {
-  .path-dots { animation: none; }
-}
-.step-num {
-  display: flex; height: 3rem; width: 3rem; flex-shrink: 0; align-items: center; justify-content: center;
-  border-radius: 9999px; font-size: 1.125rem; font-weight: 800;
-  box-shadow: 0 10px 22px rgba(11,34,57,.18), inset 0 1px 0 rgba(255,255,255,.4);
-}
-.step-num--teal { background: linear-gradient(135deg,#2dd4bf,#0e7c86); color:#fff; }
-.step-num--navy { background: linear-gradient(135deg,#123a5e,#071a2e); color:#fff; }
-.step-num--lime { background: linear-gradient(135deg,#bef264,#a3e635); color:#071a2e; }
+/* ===== Triagem: uma porta, três caminhos =====
+   Cor com função, sem explicar na página: teal/navy = tratamento/confiança,
+   lima = benefício/continuidade (combinado em destaque), mint/teal claro = manutenção.
+   Fundo vivo atrás: orbes teal/lima desfocados + palavra vazada + linhas que descem. */
+.triagem-bg{background:radial-gradient(52rem 28rem at 12% -6%,rgba(45,212,191,.34),transparent 60%),radial-gradient(44rem 26rem at 92% 108%,rgba(163,230,53,.20),transparent 60%),linear-gradient(165deg,#071a2e,#0b2239 55%,#0a3d3a)}
+.big-word-dark{-webkit-text-stroke:2px rgba(163,230,53,.10)}
+.triagem-orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;will-change:transform}
+.triagem-orb-a{width:26rem;height:26rem;left:-8rem;top:18%;background:rgba(14,124,134,.45);animation:orb-drift 16s ease-in-out infinite alternate}
+.triagem-orb-b{width:20rem;height:20rem;right:-6rem;bottom:8%;background:rgba(163,230,53,.28);animation:orb-drift 19s ease-in-out infinite alternate-reverse}
+@keyframes orb-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(3.5rem,-2.5rem,0) scale(1.12)}}
+.triagem-porta{position:relative;border-radius:2rem;background:rgba(255,255,255,.06);padding:2rem;box-shadow:inset 0 0 0 1px rgba(163,230,53,.35),0 24px 50px rgba(0,0,0,.28);backdrop-filter:blur(8px)}
+.triagem-linhas{display:flex;justify-content:center;gap:clamp(3rem,18vw,14rem);height:3.2rem}
+.triagem-linhas span{width:2px;background:linear-gradient(180deg,rgba(163,230,53,.9),rgba(45,212,191,.15));transform-origin:top}
+.js-anim .triagem-linhas span{transform:scaleY(0);transition:transform 1s var(--ease-out)}
+.js-anim .triagem-linhas.is-visible span{transform:scaleY(1)}
+.js-anim .triagem-linhas.is-visible span:nth-child(2){transition-delay:.14s}
+.js-anim .triagem-linhas.is-visible span:nth-child(3){transition-delay:.28s}
+.caminho-card{box-shadow:0 24px 50px rgba(0,0,0,.26);transition:transform .45s var(--ease-out),box-shadow .5s var(--ease-soft)}
+.caminho-fisio{background:linear-gradient(180deg,rgba(14,124,134,.42),rgba(11,34,57,.92));box-shadow:inset 0 0 0 1px rgba(45,212,191,.35),0 24px 50px rgba(0,0,0,.26)}
+.caminho-combinado{background:linear-gradient(160deg,#d9f99d,#a3e635 58%,#65a30d);box-shadow:0 30px 60px rgba(163,230,53,.28)}
+.caminho-pilates{background:linear-gradient(180deg,rgba(217,246,239,.14),rgba(11,34,57,.9));box-shadow:inset 0 0 0 1px rgba(217,246,239,.28),0 24px 50px rgba(0,0,0,.26)}
+@media(hover:hover){.caminho-card:hover{transform:translateY(-7px);box-shadow:0 32px 62px rgba(0,0,0,.34)}}
+@media(prefers-reduced-motion:reduce){.triagem-orb{animation:none}}
 
+/* ===== Página conectada: fio visual contínuo ===== */
+main{background:#f6fbfb}
+.eyebrow{display:inline-flex;align-items:center;gap:.65rem}
+.eyebrow::before{content:"";width:2rem;height:2px;border-radius:2px;background:currentColor;opacity:.55;flex:none}
+.btn.bg-verde{color:#071a2e}
+.grad-text-dark{background:linear-gradient(92deg,#0e7c86,#65a30d 60%,#22c55e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mini-chip{display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;padding:.45rem .9rem;font-size:.82rem;font-weight:800;color:#0b3b42;background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 1px rgba(14,124,134,.22),0 8px 20px rgba(7,26,46,.07)}
+.mini-chip::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:linear-gradient(135deg,#2dd4bf,#a3e635)}
+.img-caption{position:absolute;left:1rem;bottom:1rem;border-radius:999px;padding:.5rem .95rem;font-size:.8rem;font-weight:800;color:#fff;background:rgba(7,26,46,.72);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.flow-orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.flow-orb-teal{width:24rem;height:24rem;right:-8rem;bottom:-6rem;background:rgba(45,212,191,.28)}
+/* Eu trato: cards premium */
+.condicao-card{box-shadow:0 18px 42px rgba(7,26,46,.10);transition:transform .45s var(--ease-out),box-shadow .5s var(--ease-soft)}
+.condicao-card::before{content:"";position:absolute;inset:0;background:radial-gradient(18rem 10rem at 90% -10%,rgba(163,230,53,.20),transparent 60%);opacity:0;transition:opacity .5s}
+.condicao-num{position:absolute;top:.6rem;right:1.1rem;font-size:3.4rem;font-weight:900;letter-spacing:-.04em;color:rgba(14,124,134,.10);line-height:1}
+.icone-chip-grad{background:linear-gradient(135deg,#0e7c86,#22c55e);color:#fff;box-shadow:0 12px 24px rgba(14,124,134,.32)}
+.condicao-line{position:absolute;left:1.75rem;right:1.75rem;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,#2dd4bf,#a3e635,#22c55e);transform:scaleX(.18);transform-origin:0 50%;transition:transform .6s var(--ease-out)}
+@media(hover:hover){.condicao-card:hover{transform:translateY(-7px);box-shadow:0 30px 58px rgba(7,26,46,.17)}.condicao-card:hover::before{opacity:1}.condicao-card:hover .condicao-line{transform:scaleX(1)}}
+/* Pontes de cor entre seções: cada fundo entrega para o próximo */
+.surface-clara{background:linear-gradient(180deg,#cdeee1,#eefaf6 30%,#d9f6ef 72%,#b9e7d6)}
+#triagem{box-shadow:inset 0 1px 0 rgba(163,230,53,.25),inset 0 -1px 0 rgba(163,230,53,.18)}
+#processo{background:radial-gradient(44rem 22rem at 88% -8%,rgba(45,212,191,.20),transparent 60%),linear-gradient(180deg,#0a3d3a,#071a2e 34%)}
+#sobre{position:relative}
+#sobre{background:radial-gradient(30rem 18rem at 8% 12%,rgba(163,230,53,.16),transparent 60%),linear-gradient(180deg,#eefaf6,#fff 60%,#eefaf6)}
+.q-progress{display:flex;gap:.5rem;margin-top:1.4rem}
+.q-progress span{height:4px;flex:1;border-radius:4px;background:linear-gradient(90deg,#2dd4bf,#a3e635);opacity:.9}
+.q-progress span:nth-child(2){opacity:.55}.q-progress span:nth-child(3){opacity:.3}
+.beneficio-card{background:linear-gradient(180deg,#fff,#f2fbf7)}
+@media(prefers-reduced-motion:reduce){.condicao-card,.condicao-line{transition:none}}
+.card-antes .icone-chip,.card-hoje .icone-chip{display:flex}
+#sobre{box-shadow:0 0 0 100vmax #eefaf6;clip-path:inset(0 -100vmax)}
+
+/* ===== Fundo vivo contínuo (aprendizado Integra, sem WebGL pesado) ===== */
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;
+  background:radial-gradient(38rem 24rem at calc(12% + var(--ambient-p,0)*55%) 18%,rgba(45,212,191,.20),transparent 62%),
+             radial-gradient(34rem 22rem at calc(88% - var(--ambient-p,0)*45%) 82%,rgba(163,230,53,.16),transparent 62%),
+             linear-gradient(180deg,#eefaf6,#f6fbfb);
+  transition:background .2s linear}
+.caminho-card{position:relative;overflow:hidden;transform-style:preserve-3d}
+.caminho-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s;
+  background:radial-gradient(22rem 14rem at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.28),transparent 60%)}
+@media(hover:hover){.caminho-card:hover::after{opacity:1}}
+/* Galeria elegante de benefícios */
+.galeria{display:grid;gap:1rem}
+@media(min-width:768px){.galeria{grid-template-columns:1.25fr 1fr 1fr}}
+.galeria-item{position:relative;overflow:hidden;border-radius:1.75rem;box-shadow:0 22px 44px rgba(7,26,46,.16);ring:1px solid rgba(7,26,46,.06)}
+.galeria-item img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;transform:scale(1.04);transition:transform 1s var(--ease-out)}
+.galeria-item figcaption{position:absolute;left:1rem;bottom:1rem;border-radius:999px;padding:.45rem .9rem;font-size:.8rem;font-weight:800;color:#fff;background:rgba(7,26,46,.72);backdrop-filter:blur(8px)}
+@media(hover:hover){.galeria-item:hover img{transform:scale(1.1)}}
+@media(max-width:767px){.galeria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.5rem;scrollbar-width:none}.galeria::-webkit-scrollbar{display:none}.galeria-item{min-width:82%;scroll-snap-align:start}}
+@media(prefers-reduced-motion:reduce){body::before{transition:none}.galeria-item img{transition:none}}
+
+.condicao-fig{position:relative;overflow:hidden;background:#071a2e}
+.condicao-fig img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .8s var(--ease-out)}
+.condicao-fig::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,26,46,.45))}
+.condicao-badge{position:absolute;z-index:1;left:1.1rem;bottom:.9rem;padding:.28rem .7rem;border-radius:999px;background:rgba(7,26,46,.72);color:#a3e635;font-weight:900;font-size:.85rem;letter-spacing:.08em;backdrop-filter:blur(6px)}
+@media(hover:hover){.condicao-card:hover .condicao-fig img{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.condicao-fig img{transition:none}}
+
+.coracao-dor{position:absolute;z-index:1;right:1.1rem;bottom:.9rem;display:flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;border-radius:999px;background:rgba(7,26,46,.72);color:#fb7185;backdrop-filter:blur(6px);animation:coracao-pulso 2.2s ease-in-out infinite}
+.coracao-dor svg{width:1.35rem;height:1.35rem}
+@keyframes coracao-pulso{0%,100%{transform:scale(1)}12%{transform:scale(1.14)}24%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.coracao-dor{animation:none}}
+
+.fig-frase{position:absolute;z-index:1;right:.9rem;bottom:.9rem;padding:.32rem .75rem;border-radius:999px;background:rgba(217,246,239,.92);color:#071a2e;font-size:.8rem;font-weight:800;letter-spacing:.01em}
+.coracao-dor{right:1.1rem;bottom:auto;top:.9rem}
+.cap-num{position:absolute;top:.5rem;right:1rem;font-size:clamp(6rem,14vw,11rem);font-weight:900;line-height:1;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px rgba(14,124,134,.16);pointer-events:none;user-select:none}
+.cap-num-dark{-webkit-text-stroke:2px rgba(163,230,53,.18)}
+.cap-rail{position:fixed;left:1.1rem;top:50%;transform:translateY(-50%);z-index:40;display:none;flex-direction:column;align-items:center;gap:.7rem;opacity:0;transition:opacity .6s}
+.cap-rail.on{opacity:1}
+@media(min-width:1280px){.cap-rail{display:flex}}
+.cap-rail-heart{display:flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border-radius:999px;background:rgba(7,26,46,.85);color:#fb7185;box-shadow:0 10px 26px rgba(7,26,46,.35);animation:coracao-pulso 2.2s ease-in-out infinite}
+.cap-rail-heart svg{width:1.25rem;height:1.25rem}
+.cap-rail-line{width:3px;height:5.5rem;border-radius:3px;background:linear-gradient(180deg,#2dd4bf,#a3e635,#22c55e)}
+.cap-rail-label{writing-mode:vertical-rl;font-size:.72rem;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#0e7c86;background:rgba(255,255,255,.82);padding:.6rem .3rem;border-radius:999px;backdrop-filter:blur(6px)}
+@media(prefers-reduced-motion:reduce){.cap-rail-heart{animation:none}.cap-rail{transition:none}}
+
+/* ===== Halo da foto como transição da página toda (Site 2) =====
+   Mesmo elemento que gira atrás da foto do hero (conic teal/lima/verde
+   com máscara em anel), reaparecendo na borda de cada capítulo,
+   alternando lado e sentido de rotação: costura seção com seção.
+   Só transform (GPU), sem blur nem lib; pausa fora da tela via
+   .anim-paused (dynamics.js) e some com prefers-reduced-motion. */
+.halo-flow{position:absolute;top:0;z-index:0;pointer-events:none;
+  width:clamp(20rem,42vw,34rem);aspect-ratio:1;border-radius:50%;opacity:.68;
+  background:conic-gradient(from 0deg, rgba(45,212,191,.0), rgba(45,212,191,.55),
+    rgba(163,230,53,.45), rgba(34,197,94,.0) 55%, rgba(14,124,134,.5), rgba(45,212,191,.0));
+  -webkit-mask:radial-gradient(closest-side, transparent 52%, #000 72%, transparent 96%);
+          mask:radial-gradient(closest-side, transparent 52%, #000 72%, transparent 96%);
+  animation:halo-spin 26s linear infinite;will-change:transform}
+.halo-flow-right{right:-9rem;transform:translateY(-38%)}
+.halo-flow-left{left:-9rem;transform:translateY(-38%);animation-direction:reverse}
+@keyframes halo-flow-spin-r{from{transform:translateY(-38%) rotate(0)}to{transform:translateY(-38%) rotate(360deg)}}
+@keyframes halo-flow-spin-l{from{transform:translateY(-38%) rotate(360deg)}to{transform:translateY(-38%) rotate(0)}}
+.halo-flow-right{animation:halo-flow-spin-r 26s linear infinite}
+.halo-flow-left{animation:halo-flow-spin-l 30s linear infinite}
+.halo-flow-light{opacity:.58}
+/* Conteúdo sempre acima do halo; fundos decorativos seguem absolutos */
+section:has(>.halo-flow)>*:not(.halo-flow):not(.cap-num):not(.big-word):not(.triagem-orb):not(.flow-orb){position:relative;z-index:1}
+@media(max-width:767px){
+  .halo-flow{width:18rem;opacity:.5}
+  .halo-flow-light{opacity:.42}
+  .halo-flow-right{right:-7rem}.halo-flow-left{left:-7rem}
+  .halo-flow-right{animation-duration:34s}.halo-flow-left{animation-duration:38s}
+}
+@media(prefers-reduced-motion:reduce){.halo-flow{animation:none !important}}
