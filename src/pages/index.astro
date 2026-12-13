@@ -3,6 +3,9 @@ import '../styles/global.css';
 const whatsapp = 'https://wa.me/5598988273260';
 const wa = (msg) => `${whatsapp}?text=${encodeURIComponent(msg)}`;
 const whatsappMsg = wa('Olá, Gabriel! Vim pelo site e quero agendar uma avaliação.');
+// Prova social: preencher SOMENTE com depoimento real + autorizacao por escrito
+// (ou avaliacao do Google verificavel). Enquanto null, nada e publicado.
+const provaSocial = null; // ex.: { texto: '...', autor: 'Nome, bairro', fonte: 'Depoimento autorizado' }
 const calendly = 'https://calendly.com/sr-gabriel-ara/avaliacao-de-fisioterapia';
 const instagram = 'https://www.instagram.com/dr.garaujo';
 const localizacao = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('VITALITÉ Studio de Pilates e Fisioterapia, R. Dois de Novembro, 195, Viana-MA');
@@ -151,10 +154,10 @@ const faq = [
       </div>
     </div>
 
-<section data-cap="01 · A dor" class="relative mx-auto max-w-6xl overflow-hidden px-5 py-20 md:py-28">
+<section data-cap="01 · A dor e o seu caso" class="relative mx-auto max-w-6xl overflow-hidden px-5 pb-10 pt-16 md:pb-14 md:pt-24">
   <span class="halo-flow halo-flow-light halo-flow-right" aria-hidden="true"></span>
   <span class="cap-num" aria-hidden="true">01</span>
-  <p class="reveal eyebrow text-teal-vital">Capítulo 01 · A dor</p>
+  <p class="reveal eyebrow text-teal-vital">Capítulo 01 · A dor e o seu caso</p>
   <h2 class="reveal mt-3 max-w-3xl text-4xl font-black leading-[1.02] tracking-tight md:text-6xl">Antes, a dor decidia.<br/><span class="text-teal-vital">Hoje, quem decide é você.</span></h2>
   <div class="antes-hoje mt-12 grid gap-5 md:grid-cols-2">
     <article data-tilt class="card-antes rounded-[2rem] bg-navy-950 p-8 text-white md:p-10">
@@ -174,18 +177,15 @@ const faq = [
       </ul>
     </article>
   </div>
-  <p class="reveal mt-8"><a href="#fisioterapia" class="next-link">Veja se trato o seu caso <span aria-hidden="true">↓</span></a></p>
   <p class="reveal mt-5 text-sm text-navy-800/60">Cada caso é um caso: resultado depende da avaliação. Aqui não há promessa de cura — há método, evidência e acompanhamento.</p>
 </section>
 
-<section id="fisioterapia" data-cap="02 · Seu caso" class="surface-clara flow-section relative overflow-hidden">
+<section id="fisioterapia" data-cap="01 · A dor e o seu caso" class="surface-clara flow-section relative overflow-hidden">
   <span class="halo-flow halo-flow-light halo-flow-left" aria-hidden="true"></span>
-  <span class="cap-num" aria-hidden="true">02</span>
   <span class="flow-orb flow-orb-teal" aria-hidden="true"></span>
-  <div class="relative mx-auto max-w-6xl px-5 py-20 md:py-28">
+  <div class="relative mx-auto max-w-6xl px-5 pb-20 pt-12 md:pb-28 md:pt-16">
     <div class="max-w-3xl">
       <div>
-        <p class="reveal eyebrow text-teal-vital">Capítulo 02 · Seu caso</p>
         <h2 class="reveal mt-3 text-5xl font-black leading-[.98] tracking-tight md:text-7xl">O que<br/><span class="grad-text-dark">eu trato.</span></h2>
         <p class="reveal mt-6 max-w-2xl text-lg leading-relaxed text-navy-800/80">Se a dor limita sua vida, o primeiro passo não é um pacote: é entender o caso e tratar a causa, com evidência e progressão segura.</p>
         <div class="reveal mt-7 flex flex-wrap gap-2.5">
@@ -210,20 +210,27 @@ const faq = [
         </article>
       ))}
     </div>
+    {provaSocial && (
+      <figure class="reveal mt-10 max-w-2xl rounded-[1.75rem] bg-white p-7 ring-1 ring-navy-900/5">
+        <blockquote class="text-lg leading-relaxed text-navy-800/85">“{provaSocial.texto}”</blockquote>
+        <figcaption class="mt-3 text-sm font-bold text-teal-vital">{provaSocial.autor} · {provaSocial.fonte}</figcaption>
+      </figure>
+    )}
     <div class="reveal mt-10 flex flex-wrap items-center gap-4">
       <a href={calendly} target="_blank" rel="noopener" class="btn btn-arrow inline-block rounded-full bg-navy-950 px-7 py-4 font-extrabold text-white">Agendar avaliação →</a>
+      <a href={wa('Olá, Gabriel! Vim pelo site e quero agendar uma avaliação. Prefiro falar em português por aqui.')} target="_blank" rel="noopener" class="btn inline-block rounded-full border-2 border-navy-950/25 px-7 py-[0.85rem] font-extrabold text-navy-950">Agendar pelo WhatsApp</a>
       <p class="text-sm font-medium text-navy-800/65">Não achou seu caso aqui? A avaliação mostra o caminho.</p>
     </div>
   </div>
 </section>
 
-<section id="processo" data-cap="03 · Como funciona" class="relative overflow-hidden bg-navy-950 text-white">
+<section id="processo" data-cap="02 · Como funciona" class="relative overflow-hidden bg-navy-950 text-white">
   <span class="halo-flow halo-flow-left" aria-hidden="true"></span>
-  <span class="cap-num cap-num-dark" aria-hidden="true">03</span>
+  <span class="cap-num cap-num-dark" aria-hidden="true">02</span>
   <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
     <div class="grid items-center gap-6 md:grid-cols-[1fr_auto]">
       <div>
-        <p class="reveal eyebrow text-lima">Capítulo 03 · Como funciona</p>
+        <p class="reveal eyebrow text-lima">Capítulo 02 · Como funciona</p>
         <h2 class="reveal mt-3 max-w-3xl text-4xl font-black leading-[1.02] tracking-tight md:text-6xl">Como funciona.</h2>
       </div>
       <figure class="reveal justify-self-center md:justify-self-end">
@@ -251,13 +258,13 @@ const faq = [
   </div>
 </section>
 
-<section id="pilates" data-cap="04 · Continuidade" class="surface-clara relative overflow-hidden">
+<section id="pilates" data-cap="03 · Continuidade" class="surface-clara relative overflow-hidden">
   <span class="halo-flow halo-flow-light halo-flow-left" aria-hidden="true"></span>
-  <span class="cap-num" aria-hidden="true">04</span>
+  <span class="cap-num" aria-hidden="true">03</span>
   <div class="relative mx-auto max-w-6xl px-5 py-20 md:py-24">
     <div class="grid items-center gap-10 md:grid-cols-2">
       <div>
-        <p class="reveal eyebrow text-teal-vital">Capítulo 04 · Continuidade</p>
+        <p class="reveal eyebrow text-teal-vital">Capítulo 03 · Continuidade</p>
         <h2 class="reveal mt-3 text-4xl font-black leading-[1.02] tracking-tight md:text-5xl">Pilates para<br/>não voltar<br/>à estaca zero.</h2>
         <p class="reveal mt-5 max-w-md text-lg leading-relaxed text-navy-800/80">Turmas pequenas, aparelhos completos e olhar de fisioterapeuta. Força, mobilidade e postura — no seu ritmo, com baixo impacto.</p>
       </div>
@@ -299,14 +306,14 @@ const faq = [
   </div>
 </section>
 
-<section id="sobre" data-cap="05 · Gabriel" class="relative mx-auto grid max-w-6xl items-center gap-12 overflow-hidden px-5 py-20 md:grid-cols-2 md:py-28">
+<section id="sobre" data-cap="04 · Gabriel" class="relative mx-auto grid max-w-6xl items-center gap-12 overflow-hidden px-5 py-20 md:grid-cols-2 md:py-28">
   <span class="halo-flow halo-flow-light halo-flow-right" aria-hidden="true"></span>
-  <span class="cap-num" aria-hidden="true">05</span>
+  <span class="cap-num" aria-hidden="true">04</span>
   <figure class="img-reveal reveal mx-auto w-full max-w-md overflow-hidden rounded-[2rem] shadow-2xl">
     <img data-parallax="8" src="/images/avatar-jaleco-novo.svg" alt="Gabriel Araujo de jaleco branco, braços cruzados e sorrindo" width="800" height="1600" loading="lazy" decoding="async" class="aspect-[3/4] w-full object-cover" style="object-position:50% 18%"/>
   </figure>
   <div>
-    <p class="reveal eyebrow text-teal-vital">Capítulo 05 · Gabriel</p>
+    <p class="reveal eyebrow text-teal-vital">Capítulo 04 · Gabriel</p>
     <h2 class="reveal mt-3 text-4xl font-black tracking-tight md:text-6xl">Gabriel<br/>Araujo.</h2>
     <p class="reveal mt-6 text-lg leading-relaxed text-navy-800/85">Fisioterapeuta em Viana-MA, com foco em ortopedia, neuro (incluindo pós-AVC), coluna e ombro. Meu trabalho é um só: <strong>explicar a dor com ciência</strong> e construir, com você, o caminho de volta ao movimento.</p>
     <div class="reveal mt-5 flex flex-wrap gap-2.5"><span class="mini-chip">CREFITO 464695</span><span class="mini-chip">Vitalité · Viana-MA</span><span class="mini-chip">@dr.garaujo</span></div>
@@ -336,11 +343,11 @@ const faq = [
   </div>
 </section>
 
-<section id="contato" data-cap="06 · Começar" class="hero-bg relative overflow-hidden text-white">
+<section id="contato" data-cap="05 · Começar" class="hero-bg relative overflow-hidden text-white">
   <span class="halo-flow halo-flow-left" aria-hidden="true"></span>
-  <span class="cap-num cap-num-dark" aria-hidden="true">06</span>
+  <span class="cap-num cap-num-dark" aria-hidden="true">05</span>
   <div class="mx-auto max-w-6xl px-5 py-20 text-center md:py-28">
-    <p class="reveal eyebrow text-lima">Capítulo 06 · Começar</p>
+    <p class="reveal eyebrow text-lima">Capítulo 05 · Começar</p>
     <h2 class="reveal mx-auto max-w-3xl text-4xl font-black leading-[1.02] tracking-tight md:text-6xl">Pronto para se mover <span class="grad-text">sem a dor no comando?</span></h2>
     <p class="reveal mx-auto mt-5 max-w-xl text-lg text-white/75">Agende sua avaliação online. Atendimento na Vitalité, em Viana-MA.</p>
     <div class="reveal mt-9 flex flex-wrap justify-center gap-3">
@@ -379,7 +386,7 @@ const faq = [
 <a href={whatsappMsg} target="_blank" rel="noopener" aria-label="Chamar no WhatsApp" class="whatsapp-pulse fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-verde text-white shadow-xl hover:scale-105">
   <svg viewBox="0 0 24 24" class="h-7 w-7 fill-current" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg>
 </a>
-<div class="cap-rail" aria-hidden="true"><span class="cap-rail-heart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span class="cap-rail-line"></span><span class="cap-rail-label" id="capLabel">01 · A dor</span></div>
+<div class="cap-rail" aria-hidden="true"><span class="cap-rail-heart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span class="cap-rail-line"></span><span class="cap-rail-label" id="capLabel">01 · A dor e o seu caso</span></div>
 <script>import "../scripts/transitions.js"; import "../scripts/joint3d.js"; import "../scripts/dynamics.js"; import "../scripts/hero3d.js";</script>
 </body>
 </html>
